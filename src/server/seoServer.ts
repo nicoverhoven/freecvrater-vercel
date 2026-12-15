@@ -1,3 +1,4 @@
+import { BLOG_ARTICLES } from '../shared/blogData';
 import { getAllPublicPaths, getRouteSEO } from '../shared/seoMeta';
 
 function escapeHtmlAttr(value: string): string {
@@ -29,7 +30,8 @@ export function resolveRequestOrigin(
 export function injectRouteSEOIntoHtml(
   templateHtml: string,
   pathname: string,
-  origin: string
+  origin: string,
+  appHtml?: string
 ): { html: string; status: 200 | 404; robots: string } {
   const seo = getRouteSEO(pathname, origin);
 
@@ -69,6 +71,22 @@ export function injectRouteSEOIntoHtml(
     `<meta name="twitter:description" content="${escapeHtmlAttr(seo.description)}" />`
   );
 
+  const replaceMeta = (selectorPattern: RegExp, tag: string) => {
+    if (selectorPattern.test(html)) {
+      html = html.replace(selectorPattern, tag);
+    } else {
+      html = html.replace('<!--SSR_HEAD_PLACEHOLDER-->', `${tag}\n    <!--SSR_HEAD_PLACEHOLDER-->`);
+    }
+  };
+  replaceMeta(/<meta\s+property="og:image"[\s\S]*?\/>/i, `<meta property="og:image" content="${escapeHtmlAttr(seo.imageUrl)}" />`);
+  replaceMeta(/<meta\s+property="og:image:alt"[\s\S]*?\/>/i, `<meta property="og:image:alt" content="FreeCVRater logo" />`);
+  replaceMeta(/<meta\s+name="twitter:card"[\s\S]*?\/>/i, `<meta name="twitter:card" content="summary" />`);
+  replaceMeta(/<meta\s+name="twitter:image"[\s\S]*?\/>/i, `<meta name="twitter:image" content="${escapeHtmlAttr(seo.imageUrl)}" />`);
+  if (seo.matchedArticle) {
+    replaceMeta(/<meta\s+property="article:published_time"[\s\S]*?\/>/i, `<meta property="article:published_time" content="${escapeHtmlAttr(seo.matchedArticle.publishedAt)}" />`);
+    replaceMeta(/<meta\s+property="article:modified_time"[\s\S]*?\/>/i, `<meta property="article:modified_time" content="${escapeHtmlAttr(seo.matchedArticle.updatedAt)}" />`);
+  }
+
   const jsonLdScripts = seo.jsonLd
     .map(
       (schema) =>
@@ -76,15 +94,32 @@ export function injectRouteSEOIntoHtml(
     )
     .join('\n    ');
 
-  const headExtra = `<link rel="canonical" href="${escapeHtmlAttr(seo.canonicalUrl)}" />
-    <meta property="og:url" content="${escapeHtmlAttr(seo.canonicalUrl)}" />
-    ${jsonLdScripts}`;
+  if (/<link\s+rel="canonical"[\s\S]*?\/>/i.test(html)) {
+    html = html.replace(
+      /<link\s+rel="canonical"[\s\S]*?\/>/i,
+      `<link rel="canonical" href="${escapeHtmlAttr(seo.canonicalUrl)}" />`
+    );
+  }
+  if (/<meta\s+property="og:url"[\s\S]*?\/>/i.test(html)) {
+    html = html.replace(
+      /<meta\s+property="og:url"[\s\S]*?\/>/i,
+      `<meta property="og:url" content="${escapeHtmlAttr(seo.canonicalUrl)}" />`
+    );
+  }
+  const headExtra = `${/<link\s+rel="canonical"/i.test(html) ? '' : `<link rel="canonical" href="${escapeHtmlAttr(seo.canonicalUrl)}" />\n    `}${/<meta\s+property="og:url"/i.test(html) ? '' : `<meta property="og:url" content="${escapeHtmlAttr(seo.canonicalUrl)}" />\n    `}${jsonLdScripts}`;
 
   html = html.replace('<!--SSR_HEAD_PLACEHOLDER-->', headExtra);
 
-  // Provide semantic indexable content inside <noscript> for non-JS crawlers
-  const noscriptBlock = `<noscript><main><h1>${escapeHtmlAttr(seo.ssrHeading)}</h1><p>${escapeHtmlAttr(seo.ssrSummary)}</p></main></noscript>`;
-  html = html.replace('<!--SSR_SEO_CONTENT-->', noscriptBlock);
+  if (appHtml) {
+    // Build-time prerender: real page content inside #root, indexable
+    // without JavaScript and hydrated on the client.
+    html = html.replace('<div id="root"></div>', `<div id="root">${appHtml}</div>`);
+    html = html.replace('<!--SSR_SEO_CONTENT-->', '');
+  } else {
+    // Fallback for non-prerendered serving: semantic content for non-JS crawlers.
+    const noscriptBlock = `<noscript><main><h1>${escapeHtmlAttr(seo.ssrHeading)}</h1><p>${escapeHtmlAttr(seo.ssrSummary)}</p></main></noscript>`;
+    html = html.replace('<!--SSR_SEO_CONTENT-->', noscriptBlock);
+  }
 
   return { html, status: seo.status, robots: seo.robots };
 }
@@ -92,25 +127,17 @@ export function injectRouteSEOIntoHtml(
 export function buildSitemapXml(origin: string): string {
   const cleanOrigin = origin.replace(/\/+$/, '');
   const paths = getAllPublicPaths();
-  const today = new Date().toISOString().split('T')[0];
+  const lastModByPath = new Map(BLOG_ARTICLES.map((a) => [a.path, a.updatedAt]));
 
   const urls = paths
     .map((path) => {
       const loc = `${cleanOrigin}${path === '/' ? '/' : path}`;
-      const priority =
-        path === '/'
-          ? '1.0'
-          : path.startsWith('/blog/')
-          ? '0.8'
-          : path.startsWith('/cv-review/') || path.includes('checker') || path.includes('review')
-          ? '0.9'
-          : '0.6';
-      const changefreq = path === '/' || path === '/blog' ? 'weekly' : 'monthly';
+      // Only emit <lastmod> when the content data has a real update date;
+      // a generated "today" on every URL is a false freshness signal.
+      const lastmod = lastModByPath.get(path);
       return `  <url>
-    <loc>${escapeHtmlAttr(loc)}</loc>
-    <lastmod>${today}</lastmod>
-    <changefreq>${changefreq}</changefreq>
-    <priority>${priority}</priority>
+    <loc>${escapeHtmlAttr(loc)}</loc>${lastmod ? `
+    <lastmod>${lastmod}</lastmod>` : ''}
   </url>`;
     })
     .join('\n');

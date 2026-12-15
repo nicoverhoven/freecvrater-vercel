@@ -126,6 +126,15 @@ export interface PSEOPageFAQ {
   answer: string;
 }
 
+export interface PSEOPageEnhancement {
+  searchIntent: string;
+  keywordFocus: string[];
+  rubricFocus: { title: string; detail: string };
+  guideSections: Array<{ heading: string; paragraphs: string[] }>;
+  extraFaqs: PSEOPageFAQ[];
+  relatedBlogPaths: string[];
+}
+
 export interface PSEOPageData {
   slug: string;
   path: string;
@@ -148,6 +157,7 @@ export interface PSEOPageData {
   recommendations: string[];
   faqs: PSEOPageFAQ[];
   relatedSlugs: string[];
+  enhancement?: PSEOPageEnhancement;
 }
 
 export interface BlogSection {

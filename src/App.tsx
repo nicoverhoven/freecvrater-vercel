@@ -2,37 +2,22 @@ import { Suspense, lazy, useEffect, useState } from 'react';
 import { BLOG_ARTICLES } from './shared/blogData';
 import { PSEO_PAGES } from './shared/pseoData';
 import type { CVAnalysisResult } from './shared/types';
+import { BlogArticlePage, BlogListPage } from './components/BlogPages';
 import { Footer } from './components/Footer';
 import { Header } from './components/Header';
 import { HomePage } from './components/HomePage';
+import { PSEOPage } from './components/PSEOPage';
+import {
+  AboutPage,
+  ContactPage,
+  NotFoundPage,
+  PrivacyPolicyPage,
+  TermsOfServicePage,
+} from './components/StaticPages';
 import { navigateTo, syncDocumentSEO, usePathname } from './utils/navigation';
 
 const ResultsDashboard = lazy(() =>
   import('./components/ResultsDashboard').then((m) => ({ default: m.ResultsDashboard }))
-);
-const PSEOPage = lazy(() =>
-  import('./components/PSEOPage').then((m) => ({ default: m.PSEOPage }))
-);
-const BlogListPage = lazy(() =>
-  import('./components/BlogPages').then((m) => ({ default: m.BlogListPage }))
-);
-const BlogArticlePage = lazy(() =>
-  import('./components/BlogPages').then((m) => ({ default: m.BlogArticlePage }))
-);
-const AboutPage = lazy(() =>
-  import('./components/StaticPages').then((m) => ({ default: m.AboutPage }))
-);
-const ContactPage = lazy(() =>
-  import('./components/StaticPages').then((m) => ({ default: m.ContactPage }))
-);
-const PrivacyPolicyPage = lazy(() =>
-  import('./components/StaticPages').then((m) => ({ default: m.PrivacyPolicyPage }))
-);
-const TermsOfServicePage = lazy(() =>
-  import('./components/StaticPages').then((m) => ({ default: m.TermsOfServicePage }))
-);
-const NotFoundPage = lazy(() =>
-  import('./components/StaticPages').then((m) => ({ default: m.NotFoundPage }))
 );
 
 function RouteSkeleton() {
@@ -45,8 +30,8 @@ function RouteSkeleton() {
   );
 }
 
-export default function App() {
-  const pathname = usePathname();
+export default function App({ initialPath }: { initialPath?: string } = {}) {
+  const pathname = usePathname(initialPath);
   const [analysisResult, setAnalysisResult] = useState<CVAnalysisResult | null>(null);
   const [returnPath, setReturnPath] = useState<string>('/');
 

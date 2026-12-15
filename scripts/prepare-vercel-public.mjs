@@ -76,7 +76,7 @@ function syncStaticFiles(srcDir, relBase = '') {
 
     // Keep index.html exclusively in dist/index.html so Express handles SSR SEO injection for '/'
     // and never put static robots.txt/sitemap.xml in public/ so dynamic Express endpoints run.
-    if (relPath === 'index.html' || relPath === 'robots.txt' || relPath === 'sitemap.xml') {
+    if (relPath.endsWith('.html') || relPath === 'robots.txt' || relPath === 'sitemap.xml') {
       continue;
     }
 

@@ -40,7 +40,7 @@ export function AboutPage() {
             </h2>
           </div>
           <p className="text-sm text-zinc-400 leading-relaxed">
-            Uploaded PDF, DOCX, and CV image files (JPG, PNG, WebP) are processed temporarily in volatile server memory solely to extract text or run vision evaluation and generate your report. Files are discarded immediately after processing—never saved to a public database or used to build candidate profiles.
+            Uploaded PDF, DOCX, and CV image files (JPG, PNG, WebP) are processed temporarily in server memory and are never stored in our database or used to build candidate profiles. To generate the analysis, the extracted text or image is sent over HTTPS to Google Gemini, Google's AI service, which processes it under Google's terms. Our server discards the file buffer as soon as your report returns.
           </p>
           <p className="text-sm text-zinc-400 leading-relaxed">
             Because applicant tracking systems vary by employer, our ATS review focuses on concrete formatting and readability signals rather than making unrealistic pass guarantees.
@@ -54,6 +54,31 @@ export function AboutPage() {
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </AppLink>
           </div>
+        </div>
+      </div>
+
+      <div className="mt-6 grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div className="rounded-2xl border border-white/10 bg-[#0A0D14] p-6">
+          <h2 className="font-display text-lg font-bold text-white">What “free” includes</h2>
+          <p className="mt-2 text-sm text-zinc-400 leading-relaxed">
+            The complete analysis — 100-point category score, ATS readability
+            assessment, grammar corrections, bullet rewrites, prioritised
+            recommendations and a downloadable PDF report — with no account,
+            no email wall and no payment. Limits are practical, not hidden
+            paywalls: one file up to 5 MB per analysis and fair-use rate
+            limits.
+          </p>
+        </div>
+        <div className="rounded-2xl border border-white/10 bg-[#0A0D14] p-6">
+          <h2 className="font-display text-lg font-bold text-white">Limits we state plainly</h2>
+          <p className="mt-2 text-sm text-zinc-400 leading-relaxed">
+            FreeCVRater is an automated first review, not a recruiter and not
+            a guarantee. Employer ATS configurations differ, AI feedback can
+            be wrong, and every suggested edit should be checked for truth
+            before you submit. Our guides are written and maintained by the
+            FreeCVRater Editorial Team and updated when guidance changes;
+            publication and update dates appear on every article.
+          </p>
         </div>
       </div>
     </section>
@@ -105,7 +130,7 @@ export function ContactPage() {
         Contact FreeCVRater
       </h1>
       <p className="mt-3 text-base text-zinc-400">
-        Questions about document parsing, privacy, or requesting a new industry guide? Send us a message below.
+        Questions about document parsing, privacy, or requesting a new industry guide? Send us a message below. Please do not paste your CV or any passwords or API keys into this form.
       </p>
 
       <div className="mt-8 rounded-2xl border border-white/10 bg-[#0A0D14] p-6 sm:p-8">
@@ -218,7 +243,7 @@ export function PrivacyPolicyPage() {
       <h1 className="font-display text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
         Privacy Policy
       </h1>
-      <p className="text-xs text-zinc-400">Last updated: November 2026</p>
+      <p className="text-xs text-zinc-400">Last updated: 15 December 2026</p>
 
       <div className="space-y-5 text-sm sm:text-base text-zinc-300 leading-relaxed">
         <p>
@@ -240,7 +265,28 @@ export function PrivacyPolicyPage() {
           3. AI processing disclosure
         </h2>
         <p>
-          Extracted text is transmitted securely over HTTPS from our backend server to the Google Gemini API solely to produce your CV evaluation. Please do not upload confidential government IDs, bank details, or sensitive third-party NDA documents inside a CV.
+          The extracted text — or, for scanned PDFs and CV images, the document image itself — is transmitted securely over HTTPS from our backend server to the Google Gemini API solely to produce your CV evaluation, where it is processed under Google's terms. “No database storage” describes our servers; it does not mean the content never leaves them, which is why this disclosure matters. Please do not upload confidential government IDs, bank details, or sensitive third-party NDA documents inside a CV.
+        </p>
+      
+        <h2 className="font-display text-xl font-bold text-white pt-2">
+          4. Analytics and contact messages
+        </h2>
+        <p>
+          We use Google Tag Manager and Vercel Analytics to understand
+          aggregate usage such as page views and performance. These tools do
+          not receive your uploaded CV. If you use the contact form, we
+          receive the name, email address and message you submit so we can
+          respond; do not include CV contents, passwords or API keys in
+          contact messages.
+        </p>
+        <h2 className="font-display text-xl font-bold text-white pt-2">
+          5. Your choices
+        </h2>
+        <p>
+          Because uploaded CVs are not stored in our database, there is no
+          stored CV for us to retrieve or delete after analysis. For privacy
+          questions about a contact message you sent, use the contact page
+          and choose the privacy topic.
         </p>
       </div>
     </article>
@@ -254,7 +300,7 @@ export function TermsOfServicePage() {
       <h1 className="font-display text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
         Terms of Service
       </h1>
-      <p className="text-xs text-zinc-400">Last updated: November 2026</p>
+      <p className="text-xs text-zinc-400">Last updated: 15 December 2026</p>
 
       <div className="space-y-5 text-sm sm:text-base text-zinc-300 leading-relaxed">
         <h2 className="font-display text-xl font-bold text-white pt-2">

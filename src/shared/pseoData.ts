@@ -1,8 +1,10 @@
 import type { PSEOPageData } from './types';
+import { PSEO_ENHANCEMENTS } from './pseoEnhancements';
 
-export const PSEO_PAGES: PSEOPageData[] = [
+const PSEO_PAGES_BASE: PSEOPageData[] = [
   // =========================================================================
-  // A. CV CHECKER PAGES (5)
+  // A. CV CHECKER PAGES (3 distinct intents; /free-cv-review and
+  // /online-resume-review permanently redirect here — see vercel.json)
   // =========================================================================
   {
     slug: 'cv-checker',
@@ -28,9 +30,9 @@ export const PSEO_PAGES: PSEOPageData[] = [
           'Our engine checks whether your experience lines describe passive duties or concrete outcomes with scope, tools, and measurable results.',
       },
       {
-        title: 'Zero-storage privacy by design',
+        title: 'No database storage, honest AI disclosure',
         detail:
-          'Uploaded PDF and DOCX files are parsed in memory for analysis and immediately discarded—never published or stored in a public database.',
+          'Files are processed in server memory and never stored in our database. The extracted text or image is sent over HTTPS to Google Gemini to produce your analysis, then discarded from our server.',
       },
     ],
     commonMistakes: [
@@ -70,7 +72,7 @@ export const PSEO_PAGES: PSEOPageData[] = [
         answer: 'Yes. When a PDF contains scanned pages without selectable text, FreeCVRater automatically switches to multimodal AI Vision OCR to read and evaluate the CV while flagging in the ATS section that a text-selectable PDF is safer for employer portals.',
       },
     ],
-    relatedSlugs: ['ats-resume-checker', 'free-cv-review', 'cv-review/recent-graduate', 'cv-review/software-engineer'],
+    relatedSlugs: ['ats-resume-checker', 'cv-checker', 'cv-review/recent-graduate', 'cv-review/software-engineer'],
   },
   {
     slug: 'resume-checker',
@@ -134,131 +136,13 @@ export const PSEO_PAGES: PSEOPageData[] = [
         answer: 'Both work well. PDF preserves visual typography for human reviewers, while clean single-column DOCX files are parsed smoothly by nearly every ATS.',
       },
     ],
-    relatedSlugs: ['online-resume-review', 'ats-resume-checker', 'cv-review/entry-level', 'cv-review/project-manager'],
-  },
-  {
-    slug: 'free-cv-review',
-    path: '/free-cv-review',
-    category: 'checker',
-    seoTitle: 'Free CV Review Online – Detailed Feedback | FreeCVRater',
-    metaDescription:
-      'Get a detailed free CV review in seconds. Uncover missing sections, weak bullet points, grammar slips, and formatting errors before you apply.',
-    h1: 'Get a Detailed Free CV Review in Under a Minute',
-    badgeLabel: 'FREE CV REVIEW',
-    intro:
-      'Most automated checkers hand you an arbitrary number with zero explanation. FreeCVRater breaks down every point awarded or deducted across seven categories and gives you concrete before-and-after examples tailored to your actual draft.',
-    checklistTitle: 'Inside your free CV review report',
-    specificAdvice: [
-      {
-        title: 'Line-by-line grammar & tone checks',
-        detail:
-          'Spots passive phrasing, tense shifts, typos, and awkward sentence structures while preserving your original voice.',
-      },
-      {
-        title: 'Prioritized fix roadmap',
-        detail:
-          'Separates High-priority fixes (missing contact info, unreadable layout) from Medium and Low polish items so you fix what moves the needle first.',
-      },
-      {
-        title: 'Downloadable PDF summary',
-        detail:
-          'Export your entire review as a clean PDF report to reference side-by-side while editing your CV.',
-      },
-    ],
-    commonMistakes: [
-      {
-        mistake: 'Using inconsistent verb tenses within the same role',
-        impact: 'Mixing "Manage" and "Managed" inside a previous job signals rushed proofreading.',
-      },
-      {
-        mistake: 'Omitting a clear target role or summary',
-        impact: 'Reviewers cannot tell in 5 seconds which position you are aiming for, especially if your history spans multiple functions.',
-      },
-    ],
-    examples: [
-      {
-        label: 'Clarity & grammar improvement',
-        weak: 'Was tasked with the creation of weekly reports which were sent to senior management team.',
-        strong: 'Produced weekly KPI dashboards for senior leadership, cutting manual spreadsheet prep by 3 hours per week.',
-        explanation: 'Eliminates wordy passive voice and highlights efficiency.',
-      },
-    ],
-    recommendations: [
-      'Place your strongest, most relevant 3–4 bullets at the top of your most recent role.',
-      'Ensure hyperlinks (LinkedIn, GitHub, portfolio) use clean readable text rather than raw tracking URLs.',
-      'Re-run your revised CV after making edits to verify your category scores improved.',
-    ],
-    faqs: [
-      {
-        question: 'Do I need to sign up to view my CV review?',
-        answer: 'No registration or email wall is required. Your results appear immediately on screen and can be downloaded as a PDF.',
-      },
-      {
-        question: 'How accurate is an AI CV review compared to a recruiter?',
-        answer: 'AI excels at catching structural gaps, grammar slips, passive phrasing, and ATS parsing hazards. Always combine automated feedback with role-specific tailoring for each job posting.',
-      },
-    ],
-    relatedSlugs: ['cv-checker', 'online-resume-review', 'cv-review/student', 'cv-review/career-change'],
-  },
-  {
-    slug: 'online-resume-review',
-    path: '/online-resume-review',
-    category: 'checker',
-    seoTitle: 'Online Resume Review – Fast AI Evaluation | FreeCVRater',
-    metaDescription:
-      'Instant online resume review with no sign-up. Evaluate ATS compatibility, work experience impact, grammar, and skills alignment.',
-    h1: 'Online Resume Review With Actionable Line Edits',
-    badgeLabel: 'ONLINE RESUME REVIEW',
-    intro:
-      'Waiting days for manual resume critiques slows down your job search when strong openings close in 48 hours. Upload your draft here for immediate, structured feedback modeled on recruiter screening rubrics.',
-    checklistTitle: 'Why candidates run an online review first',
-    specificAdvice: [
-      {
-        title: 'Career-stage calibrated feedback',
-        detail:
-          'A university sophomore is not penalized for lacking 10 years of management history; projects, coursework, and internships are weighted appropriately.',
-      },
-      {
-        title: 'Section completeness verification',
-        detail:
-          'Confirms whether essential contact signals, chronological dates, skills groupings, and education credentials are cleanly detected.',
-      },
-    ],
-    commonMistakes: [
-      {
-        mistake: 'Over-designed Canva templates with nested text boxes',
-        impact: 'Parsers often read two-column text boxes out of order, scrambling your job titles with unrelated dates.',
-      },
-      {
-        mistake: 'Listing outdated skills like Microsoft Word or Windows 10 for senior roles',
-        impact: 'Dilutes the visibility of high-value technical or domain competencies.',
-      },
-    ],
-    examples: [
-      {
-        label: 'Project entry sharpening',
-        weak: 'Built a web app for school project using React.',
-        strong: 'Built a full-stack React and PostgreSQL course scheduler used by 120+ classmates during spring enrollment.',
-        explanation: 'Adds concrete technology stack and real adoption scale.',
-      },
-    ],
-    recommendations: [
-      'Tailor your Skills section order so the top competencies requested in your target role appear first.',
-      'Keep margins between 0.5 and 0.85 inches so content breathes without spilling onto an awkward extra page.',
-    ],
-    faqs: [
-      {
-        question: 'What file formats are supported for online review?',
-        answer: 'PDF (.pdf, including text-based and scanned PDFs), Microsoft Word (.docx), and CV images (.jpg, .jpeg, .png, .webp) up to 5 MB.',
-      },
-    ],
-    relatedSlugs: ['resume-checker', 'ats-resume-checker', 'cv-review/experienced-professional'],
+    relatedSlugs: ['resume-checker', 'ats-resume-checker', 'cv-review/entry-level', 'cv-review/project-manager'],
   },
   {
     slug: 'ats-resume-checker',
     path: '/ats-resume-checker',
     category: 'checker',
-    seoTitle: 'ATS Resume Checker – Test Readability & Parsing | FreeCVRater',
+    seoTitle: 'ATS Resume Checker – Parsing & Readability | FreeCVRater',
     metaDescription:
       'Check if applicant tracking systems can read your CV. Spot multi-column traps, non-standard headings, missing contact info, and date issues.',
     h1: 'ATS Resume Checker: Test How Parsers Read Your File',
@@ -533,7 +417,7 @@ export const PSEO_PAGES: PSEOPageData[] = [
         answer: 'Keep typography crisp and modern, but avoid multi-column infographic layouts that scramble ATS text extraction.',
       },
     ],
-    relatedSlugs: ['cv-review/graphic-designer', 'cv-review/data-analyst', 'free-cv-review'],
+    relatedSlugs: ['cv-review/graphic-designer', 'cv-review/data-analyst', 'cv-checker'],
   },
   {
     slug: 'cv-review/accounting',
@@ -589,7 +473,7 @@ export const PSEO_PAGES: PSEOPageData[] = [
     slug: 'cv-review/graphic-designer',
     path: '/cv-review/graphic-designer',
     category: 'industry',
-    seoTitle: 'Graphic Designer CV Review – Keep Portfolio & ATS Safe | FreeCVRater',
+    seoTitle: 'Graphic Designer CV Review & ATS Check | FreeCVRater',
     metaDescription:
       'Check your Graphic Designer CV. Balance clean typography with ATS readability, highlight portfolio links, and refine project impact.',
     h1: 'Graphic Designer CV Review: Clean Type Meets ATS Safety',
@@ -633,7 +517,7 @@ export const PSEO_PAGES: PSEOPageData[] = [
         answer: 'Yes. Even if your text was outlined or flattened as an image, FreeCVRater can read and review it via Vision OCR while flagging the lack of selectable text in your ATS report so you know to export a cleaner PDF.',
       },
     ],
-    relatedSlugs: ['cv-review/marketing', 'free-cv-review', 'ats-resume-checker'],
+    relatedSlugs: ['cv-review/marketing', 'cv-checker', 'ats-resume-checker'],
   },
   {
     slug: 'cv-review/project-manager',
@@ -733,7 +617,7 @@ export const PSEO_PAGES: PSEOPageData[] = [
         answer: 'Focus on verifiable operational facts: ticket/call volume per shift, channels covered, escalations handled, or onboarding peers.',
       },
     ],
-    relatedSlugs: ['cv-review/entry-level', 'cv-review/recent-graduate', 'free-cv-review'],
+    relatedSlugs: ['cv-review/entry-level', 'cv-review/recent-graduate', 'cv-checker'],
   },
 
   // =========================================================================
@@ -743,7 +627,7 @@ export const PSEO_PAGES: PSEOPageData[] = [
     slug: 'cv-review/student',
     path: '/cv-review/student',
     category: 'career-stage',
-    seoTitle: 'Student CV Review – Internships & Part-Time Roles | FreeCVRater',
+    seoTitle: 'Student CV Review for Internships | FreeCVRater',
     metaDescription:
       'Free CV review tailored for university students. Strengthen coursework, academic projects, societies, and internship applications.',
     h1: 'Student CV Review: Stand Out Without Years of Experience',
@@ -841,7 +725,7 @@ export const PSEO_PAGES: PSEOPageData[] = [
         answer: 'Include it if it is strong (e.g., 3.5+/4.0, First Class, or 2:1); otherwise keep the focus on projects and internships.',
       },
     ],
-    relatedSlugs: ['cv-review/student', 'cv-review/entry-level', 'free-cv-review'],
+    relatedSlugs: ['cv-review/student', 'cv-review/entry-level', 'cv-checker'],
   },
   {
     slug: 'cv-review/entry-level',
@@ -849,11 +733,11 @@ export const PSEO_PAGES: PSEOPageData[] = [
     category: 'career-stage',
     seoTitle: 'Entry-Level CV Review & ATS Checker | FreeCVRater',
     metaDescription:
-      'Get your entry-level CV scored and refined. Spot missing role keywords, weak bullet phrasing, and formatting mistakes.',
+      'Get your entry-level CV scored for free. Spot missing role keywords, weak bullet phrasing, ATS formatting risks, and fix them before you apply.',
     h1: 'Entry-Level CV Review: Compete With Confidence',
     badgeLabel: 'ENTRY-LEVEL',
     intro:
-      'Entry-level roles draw the highest applicant volume, making ATS clarity and immediate scannability decisive. Make sure recruiters grasp your foundational skills, reliability, and practical experience within six seconds.',
+      'Entry-level roles draw the highest applicant volume, making ATS clarity and immediate scannability decisive. Make sure recruiters grasp your foundational skills, reliability, and practical experience in a fast first scan.',
     checklistTitle: 'What makes an entry-level CV competitive',
     specificAdvice: [
       {
@@ -941,13 +825,13 @@ export const PSEO_PAGES: PSEOPageData[] = [
         answer: 'Yes—2 clean pages is standard for mid-to-senior professionals with 7+ years of relevant impact.',
       },
     ],
-    relatedSlugs: ['cv-review/project-manager', 'cv-review/career-change', 'online-resume-review'],
+    relatedSlugs: ['cv-review/project-manager', 'cv-review/career-change', 'resume-checker'],
   },
   {
     slug: 'cv-review/career-change',
     path: '/cv-review/career-change',
     category: 'career-stage',
-    seoTitle: 'Career Change CV Review – Reframe Your Experience | FreeCVRater',
+    seoTitle: 'Career Change CV Review | FreeCVRater',
     metaDescription:
       'Switching careers? Get a free CV review that evaluates how clearly your transferable skills, projects, and summary connect to your new target role.',
     h1: 'Career Change CV Review: Connect Past Wins to Your New Path',
@@ -991,6 +875,13 @@ export const PSEO_PAGES: PSEOPageData[] = [
         answer: 'Use a hybrid reverse-chronological CV: keep dates intact on your work history, but add a prominent Summary and Relevant Projects/Certifications section at the top.',
       },
     ],
-    relatedSlugs: ['cv-review/experienced-professional', 'blog/how-to-write-a-professional-summary', 'free-cv-review'],
+    relatedSlugs: ['cv-review/experienced-professional', 'blog/how-to-write-a-professional-summary', 'cv-checker'],
   },
 ];
+
+/** Indexable pages with their professional SEO enhancement layer merged in. */
+export const PSEO_PAGES: PSEOPageData[] = PSEO_PAGES_BASE.map((page) => ({
+  ...page,
+  enhancement: PSEO_ENHANCEMENTS[page.slug],
+  faqs: [...page.faqs, ...(PSEO_ENHANCEMENTS[page.slug]?.extraFaqs ?? [])],
+}));

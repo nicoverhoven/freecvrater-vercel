@@ -81,6 +81,25 @@ test('vercel.json is properly configured for Vercel deployment with API rewrites
   assert.equal(config.outputDirectory, 'dist');
   assert.equal(config.buildCommand, 'npm run vercel-build');
   assert.ok(Array.isArray(config.rewrites), 'Must configure rewrites');
+  // Only /api/* may hit the Express function. Prerendered pages, robots.txt
+  // and sitemap.xml are static files in dist/; a catch-all rewrite to
+  // /index.html would bypass prerendering and serve the empty shell.
+  const rewrites = config.rewrites as Array<{ source: string }>;
+  assert.deepEqual(rewrites.map((r) => r.source), ['/api/(.*)']);
+  assert.equal(config.cleanUrls, true);
+  // Consolidated near-duplicate tool pages permanently redirect to the
+  // surviving intent pages; security headers ship on every route.
+  assert.deepEqual(config.redirects, [
+    { source: '/free-cv-review', destination: '/cv-checker', permanent: true },
+    { source: '/online-resume-review', destination: '/resume-checker', permanent: true },
+  ]);
+  const headerRules = config.headers as Array<{ source: string; headers: Array<{ key: string; value: string }> }>;
+  const globalHeaders = headerRules.find((r) => r.source === '/(.*)')?.headers ?? [];
+  const headerMap = new Map(globalHeaders.map((h) => [h.key, h.value]));
+  assert.equal(headerMap.get('X-Content-Type-Options'), 'nosniff');
+  assert.equal(headerMap.get('X-Frame-Options'), 'DENY');
+  assert.match(headerMap.get('Content-Security-Policy') ?? '', /frame-ancestors 'none'/);
+  assert.equal(config.trailingSlash, false);
 
   const functions = config.functions as Record<string, { maxDuration?: number; includeFiles?: string }>;
   assert.ok(functions['api/index.js'], 'functions["api/index.js"] config must exist');
@@ -215,4 +234,33 @@ test('[Simulated Local Harness] Vercel Express routing serves CDN assets and pre
   } finally {
     await close();
   }
+});
+
+test('prerendered routes ship real content, unique canonicals and no skeleton', () => {
+  const cases: Array<[string, string]> = [
+    ['index.html', 'https://freecvrater.vercel.app/'],
+    [path.join('cv-checker', 'index.html'), 'https://freecvrater.vercel.app/cv-checker'],
+    [path.join('cv-review', 'student', 'index.html'), 'https://freecvrater.vercel.app/cv-review/student'],
+    [path.join('blog', 'common-cv-mistakes', 'index.html'), 'https://freecvrater.vercel.app/blog/common-cv-mistakes'],
+  ];
+  const titles = new Set<string>();
+  for (const [rel, canonical] of cases) {
+    const html = fs.readFileSync(path.join(distDir, rel), 'utf-8');
+    assert.match(html, /<h1[\s>]/, `${rel} must contain an <h1> without JavaScript`);
+    assert.ok(html.includes(`rel="canonical" href="${canonical}"`), `${rel} self-canonical`);
+    assert.ok(html.includes(`property="og:url" content="${canonical}"`), `${rel} og:url`);
+    assert.equal(html.includes('animate-pulse'), false, `${rel} must not ship skeleton`);
+    const title = html.match(/<title>([^<]+)<\/title>/)?.[1];
+    assert.ok(title && !titles.has(title), `${rel} unique title`);
+    titles.add(title as string);
+  }
+  const notFound = fs.readFileSync(path.join(distDir, '404.html'), 'utf-8');
+  assert.ok(notFound.includes('content="noindex, nofollow"'));
+  const sitemap = fs.readFileSync(path.join(distDir, 'sitemap.xml'), 'utf-8');
+  assert.equal((sitemap.match(/<loc>/g) ?? []).length, 28);
+  assert.equal(sitemap.includes('/free-cv-review'), false, 'consolidated URL must leave sitemap');
+  assert.equal(sitemap.includes('/online-resume-review'), false, 'consolidated URL must leave sitemap');
+  // lastmod only where content data has a real date (6 blog articles)
+  assert.equal((sitemap.match(/<lastmod>/g) ?? []).length, 6);
+  assert.ok(fs.existsSync(path.join(distDir, 'robots.txt')));
 });

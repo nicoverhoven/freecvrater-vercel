@@ -1,5 +1,6 @@
 import { ArrowRight, CheckCircle2, ChevronRight, XCircle } from 'lucide-react';
 import { PSEO_PAGES } from '../shared/pseoData';
+import { BLOG_ARTICLES } from '../shared/blogData';
 import type { CVAnalysisResult, PSEOPageData } from '../shared/types';
 import { AppLink } from './AppLink';
 import { CVUploadZone } from './CVUploadZone';
@@ -22,7 +23,7 @@ export function PSEOPage({ page, onAnalysisComplete }: PSEOPageProps) {
           Home
         </AppLink>
         <ChevronRight className="h-3.5 w-3.5 text-zinc-600" aria-hidden="true" />
-        <span className="text-zinc-300">{page.badgeLabel}</span>
+        <span className="text-zinc-300 truncate" aria-current="page">{page.h1}</span>
       </nav>
 
       {/* Hero + Upload Zone */}
@@ -68,6 +69,45 @@ export function PSEOPage({ page, onAnalysisComplete }: PSEOPageProps) {
           ))}
         </div>
       </section>
+
+
+      {/* Intent, keyword focus & rubric weighting (unique per page) */}
+      {page.enhancement && (
+        <section className="mt-14 rounded-2xl border border-white/10 bg-[#0A0D14] p-6">
+          <h2 className="font-display text-xl font-bold text-white">
+            {page.enhancement.rubricFocus.title}
+          </h2>
+          <p className="mt-2 text-sm text-zinc-400 leading-relaxed">
+            {page.enhancement.rubricFocus.detail}
+          </p>
+          <h3 className="mt-5 text-xs font-semibold uppercase tracking-wider text-zinc-400">
+            Signals this page helps you strengthen
+          </h3>
+          <ul className="mt-3 flex flex-wrap gap-2">
+            {page.enhancement.keywordFocus.map((keyword) => (
+              <li
+                key={keyword}
+                className="rounded-full border border-white/10 bg-white/[0.04] px-3 py-1 text-xs font-medium text-zinc-200"
+              >
+                {keyword}
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      {page.enhancement?.guideSections.map((section) => (
+        <section key={section.heading} className="mt-12 max-w-3xl">
+          <h2 className="font-display text-2xl font-bold text-white tracking-tight">
+            {section.heading}
+          </h2>
+          {section.paragraphs.map((paragraph) => (
+            <p key={paragraph.slice(0, 40)} className="mt-3 text-base text-zinc-300 leading-relaxed">
+              {paragraph}
+            </p>
+          ))}
+        </section>
+      ))}
 
       {/* Common Mistakes & Examples */}
       <section className="mt-14 grid grid-cols-1 lg:grid-cols-2 gap-8">
@@ -173,11 +213,35 @@ export function PSEOPage({ page, onAnalysisComplete }: PSEOPageProps) {
                 to={rel.path}
                 className="flex items-center justify-between rounded-xl border border-white/10 bg-[#0A0D14] hover:border-[#1677FF]/50 px-4 py-3 text-sm font-medium text-zinc-200 hover:text-white transition-colors"
               >
-                <span>{rel.badgeLabel}</span>
+                <span>{rel.h1}</span>
                 <ArrowRight className="h-4 w-4 text-[#3B82F6]" aria-hidden="true" />
               </AppLink>
             ))}
           </div>
+        </section>
+      )}
+
+      {page.enhancement && page.enhancement.relatedBlogPaths.length > 0 && (
+        <section className="mt-10">
+          <h2 className="text-xs font-semibold uppercase tracking-wider text-zinc-400 mb-4">
+            Related guides
+          </h2>
+          <ul className="space-y-2">
+            {page.enhancement.relatedBlogPaths.map((path) => {
+              const article = BLOG_ARTICLES.find((a) => a.path === path);
+              if (!article) return null;
+              return (
+                <li key={path}>
+                  <AppLink
+                    to={path}
+                    className="text-sm font-medium text-[#3B82F6] hover:text-white transition-colors"
+                  >
+                    {article.title}
+                  </AppLink>
+                </li>
+              );
+            })}
+          </ul>
         </section>
       )}
     </article>

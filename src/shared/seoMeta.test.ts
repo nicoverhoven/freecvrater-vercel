@@ -49,3 +49,28 @@ test('getRouteSEO resolves public pages, private noindex routes, and 404s accura
 
   assert.equal(getAllPublicPaths().length, 6 + PSEO_PAGES.length + BLOG_ARTICLES.length);
 });
+
+test('every pSEO page has one intent enhancement and blog promises match content', () => {
+  for (const page of PSEO_PAGES) {
+    assert.ok(page.enhancement, `${page.path} missing enhancement`);
+    assert.ok(page.enhancement.keywordFocus.length >= 4, `${page.path} keyword focus`);
+    assert.ok(page.enhancement.guideSections.length >= 1, `${page.path} guide section`);
+    assert.ok(page.faqs.length >= 2, `${page.path} visible FAQs for FAQ schema`);
+    assert.ok(page.seoTitle.length <= 60, `${page.path} title length ${page.seoTitle.length}`);
+    assert.ok(
+      page.metaDescription.length >= 120 && page.metaDescription.length <= 160,
+      `${page.path} description length ${page.metaDescription.length}`
+    );
+  }
+  const mistakes = BLOG_ARTICLES.find((a) => a.slug === 'common-cv-mistakes');
+  assert.ok(mistakes);
+  assert.equal(mistakes.sections.length, 10, '“10 mistakes” article must contain 10 mistakes');
+  const paths = new Set(getAllPublicPaths());
+  assert.equal(paths.has('/free-cv-review'), false);
+  assert.equal(paths.has('/online-resume-review'), false);
+  for (const article of BLOG_ARTICLES) {
+    for (const related of article.relatedGuidePaths) {
+      assert.ok(paths.has(related), `${article.path} links to unknown ${related}`);
+    }
+  }
+});

@@ -430,9 +430,10 @@ export async function generateWithFallback(params: {
         ? AbortSignal.any([callerAbortSignal, attemptController.signal])
         : attemptController.signal;
 
+      let config: Record<string, unknown> = {};
       try {
         const thinkingLevel = getThinkingLevelForModel(model);
-        const config: Record<string, unknown> = {
+        config = {
           systemInstruction: SYSTEM_INSTRUCTION,
           responseMimeType: 'application/json',
           responseSchema: RESPONSE_SCHEMA,

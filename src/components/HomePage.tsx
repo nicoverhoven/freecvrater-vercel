@@ -1,8 +1,6 @@
-import { useState } from 'react';
 import {
   ArrowRight,
-  ChevronDown,
-  Search,
+    Search,
   Shield,
   SpellCheck,
   Star,
@@ -21,7 +19,6 @@ interface HomePageProps {
 }
 
 export function HomePage({ onAnalysisComplete }: HomePageProps) {
-  const [openFaqIdx, setOpenFaqIdx] = useState<number | null>(0);
 
   const featuredIndustryPages = PSEO_PAGES.filter((p) => p.category === 'industry');
   const featuredStagePages = PSEO_PAGES.filter((p) => p.category === 'career-stage');
@@ -58,7 +55,7 @@ export function HomePage({ onAnalysisComplete }: HomePageProps) {
           </h1>
 
           <p className="mt-3.5 text-base sm:text-lg text-zinc-400 max-w-2xl mx-auto leading-relaxed">
-            Get a detailed CV review, identify mistakes and discover exactly how to improve your chances.
+            Get a detailed CV review, identify mistakes and discover exactly how to improve your chances. The full report is free — no account, no email wall, no payment.
           </p>
 
           <div className="mt-7">
@@ -100,7 +97,7 @@ export function HomePage({ onAnalysisComplete }: HomePageProps) {
             <div>
               <h3 className="font-display text-base font-bold text-white">ATS Checks</h3>
               <p className="mt-1 text-sm text-zinc-400 leading-relaxed">
-                Make sure your CV passes ATS systems.
+                Check whether ATS software can parse your CV cleanly.
               </p>
             </div>
           </div>
@@ -212,10 +209,10 @@ export function HomePage({ onAnalysisComplete }: HomePageProps) {
                 <Shield className="h-5 w-5 text-[#3B82F6] shrink-0 mt-0.5" aria-hidden="true" />
                 <div>
                   <h3 className="text-sm font-semibold text-white">
-                    Temporary processing, zero database storage
+                    No database storage, honest AI disclosure
                   </h3>
                   <p className="mt-1 text-xs text-zinc-400 leading-relaxed">
-                    Uploaded buffers are wiped from server memory immediately once your report returns.
+                    Your file is held in server memory only while it is processed, and the extracted text or image is sent over HTTPS to Google Gemini to produce the analysis. We do not store your CV in a database, and the buffer is wiped once your report returns.
                   </p>
                 </div>
               </div>
@@ -293,7 +290,7 @@ export function HomePage({ onAnalysisComplete }: HomePageProps) {
                   to={page.path}
                   className="group flex items-center justify-between rounded-xl border border-white/10 bg-white/[0.02] hover:border-[#1677FF]/50 hover:bg-[#1677FF]/[0.06] px-4 py-3 text-sm font-medium text-zinc-200 hover:text-white transition-all"
                 >
-                  <span className="truncate">{page.badgeLabel}</span>
+                  <span className="truncate">{page.badgeLabel} CV review</span>
                   <ArrowRight className="h-3.5 w-3.5 text-zinc-500 group-hover:text-[#3B82F6] shrink-0" aria-hidden="true" />
                 </AppLink>
               ))}
@@ -311,11 +308,105 @@ export function HomePage({ onAnalysisComplete }: HomePageProps) {
                   to={page.path}
                   className="group flex items-center justify-between rounded-xl border border-white/10 bg-white/[0.02] hover:border-[#1677FF]/50 hover:bg-[#1677FF]/[0.06] px-4 py-3 text-sm font-medium text-zinc-200 hover:text-white transition-all"
                 >
-                  <span className="truncate">{page.badgeLabel}</span>
+                  <span className="truncate">{page.badgeLabel} CV review</span>
                   <ArrowRight className="h-3.5 w-3.5 text-zinc-500 group-hover:text-[#3B82F6] shrink-0" aria-hidden="true" />
                 </AppLink>
               ))}
             </div>
+          </div>
+        </div>
+      </section>
+
+
+      {/* Tool intents hub */}
+      <section
+        id="tools"
+        aria-labelledby="tools-heading"
+        className="max-w-6xl mx-auto px-4 sm:px-6 py-16 border-t border-white/10"
+      >
+        <div className="w-10 h-0.5 bg-[#1677FF] mb-3" aria-hidden="true" />
+        <h2 id="tools-heading" className="font-display text-2xl sm:text-3xl font-bold text-white tracking-tight">
+          Choose the check that matches your document
+        </h2>
+        <div className="mt-8 grid grid-cols-1 md:grid-cols-3 gap-6">
+          {[
+            {
+              to: '/cv-checker',
+              title: 'Free CV Checker',
+              text: 'For CVs in the UK, Ireland and Europe: a 100-point score, category breakdown, grammar fixes and a prioritised fix roadmap.',
+            },
+            {
+              to: '/resume-checker',
+              title: 'Free Resume Checker',
+              text: 'For US and Canadian resumes: one-to-two-page density, action verbs, quantified results and skills-to-experience alignment.',
+            },
+            {
+              to: '/ats-resume-checker',
+              title: 'ATS Resume Checker',
+              text: 'Focused on parsing: standard headings, single-column layout, contact visibility and date formats employer software can read.',
+            },
+          ].map((tool) => (
+            <AppLink
+              key={tool.to}
+              to={tool.to}
+              className="group rounded-2xl border border-white/10 bg-[#0A0D14] p-6 hover:border-[#1677FF]/50 transition-colors"
+            >
+              <h3 className="font-display text-lg font-bold text-white group-hover:text-[#3B82F6] transition-colors">
+                {tool.title}
+              </h3>
+              <p className="mt-2 text-sm text-zinc-400 leading-relaxed">{tool.text}</p>
+            </AppLink>
+          ))}
+        </div>
+      </section>
+
+      {/* Sample report (clearly labelled illustrative data) */}
+      <section
+        aria-labelledby="sample-report-heading"
+        className="max-w-6xl mx-auto px-4 sm:px-6 py-16 border-t border-white/10"
+      >
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+          <div className="lg:col-span-5">
+            <div className="w-10 h-0.5 bg-[#1677FF] mb-3" aria-hidden="true" />
+            <h2 id="sample-report-heading" className="font-display text-2xl sm:text-3xl font-bold text-white tracking-tight">
+              What a report looks like
+            </h2>
+            <p className="mt-3 text-sm sm:text-base text-zinc-400 leading-relaxed">
+              This is a sample report with illustrative data for a fictional
+              candidate — not a real user result. Your report shows the same
+              structure scored against your own document: category scores, ATS
+              observations, grammar corrections, bullet rewrites and a
+              prioritised fix list, downloadable as a PDF.
+            </p>
+            <p className="mt-3 text-sm sm:text-base text-zinc-400 leading-relaxed">
+              What free includes: the complete analysis above for one file up
+              to 5 MB (PDF, DOCX, JPG, PNG or WebP), with no account and no
+              payment. Fair-use rate limits keep the service available.
+            </p>
+          </div>
+          <div className="lg:col-span-7 rounded-2xl border border-white/10 bg-[#0A0D14] p-6" aria-label="Sample report with illustrative data">
+            <div className="flex items-baseline justify-between gap-4">
+              <h3 className="font-display text-base font-bold text-white">Sample report — fictional candidate</h3>
+              <span className="font-mono-num text-2xl font-bold text-[#3B82F6] tabular-nums">72<span className="text-sm text-zinc-400">/100</span></span>
+            </div>
+            <ul className="mt-4 divide-y divide-white/10 text-sm">
+              {[
+                ['ATS Compatibility', '14/20', 'Contact details found; two-column skills table risks scrambled extraction.'],
+                ['Work Experience', '15/20', 'Strong scope, but three bullets list duties without outcomes.'],
+                ['Grammar & Writing', '8/10', 'Two tense shifts in the most recent role.'],
+              ].map(([label, score, note]) => (
+                <li key={label} className="py-3">
+                  <div className="flex items-center justify-between gap-4">
+                    <span className="font-medium text-zinc-200">{label}</span>
+                    <span className="font-mono-num text-[#3B82F6] tabular-nums">{score}</span>
+                  </div>
+                  <p className="mt-1 text-zinc-400">{note}</p>
+                </li>
+              ))}
+            </ul>
+            <p className="mt-4 text-xs text-zinc-500">
+              Illustrative sample only. Scores vary by document and career stage; no result guarantees interviews or ATS acceptance.
+            </p>
           </div>
         </div>
       </section>
@@ -338,37 +429,19 @@ export function HomePage({ onAnalysisComplete }: HomePageProps) {
         </div>
 
         <div className="space-y-3">
-          {HOMEPAGE_FAQS.map((faq, idx) => {
-            const isOpen = openFaqIdx === idx;
-            return (
-              <div
-                key={idx}
-                className="rounded-xl border border-white/10 bg-[#0A0D14] overflow-hidden"
-              >
-                <button
-                  type="button"
-                  onClick={() => setOpenFaqIdx(isOpen ? null : idx)}
-                  aria-expanded={isOpen}
-                  className="w-full px-5 py-4 flex items-center justify-between gap-4 text-left cursor-pointer hover:bg-white/[0.02] transition-colors"
-                >
-                  <span className="font-display text-sm sm:text-base font-semibold text-white">
-                    {faq.question}
-                  </span>
-                  <ChevronDown
-                    className={`h-4 w-4 text-zinc-400 shrink-0 transition-transform duration-200 ${
-                      isOpen ? 'rotate-180 text-[#3B82F6]' : ''
-                    }`}
-                    aria-hidden="true"
-                  />
-                </button>
-                {isOpen && (
-                  <div className="px-5 pb-4 text-sm text-zinc-400 leading-relaxed border-t border-white/5 pt-3">
-                    {faq.answer}
-                  </div>
-                )}
+          {HOMEPAGE_FAQS.map((faq) => (
+            <details
+              key={faq.question}
+              className="group rounded-xl border border-white/10 bg-[#0A0D14] overflow-hidden"
+            >
+              <summary className="px-5 py-4 cursor-pointer list-none font-display text-sm sm:text-base font-semibold text-white hover:bg-white/[0.02] transition-colors">
+                {faq.question}
+              </summary>
+              <div className="px-5 pb-4 text-sm text-zinc-400 leading-relaxed border-t border-white/5 pt-3">
+                {faq.answer}
               </div>
-            );
-          })}
+            </details>
+          ))}
         </div>
       </section>
 

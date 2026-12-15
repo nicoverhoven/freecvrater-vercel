@@ -26,9 +26,9 @@ export function navigateTo(path: string): void {
   }
 }
 
-export function usePathname(): string {
+export function usePathname(initialPath?: string): string {
   const [pathname, setPathname] = useState<string>(() =>
-    typeof window !== 'undefined' ? window.location.pathname : '/'
+    initialPath ?? (typeof window !== 'undefined' ? window.location.pathname : '/')
   );
 
   useEffect(() => {
@@ -52,22 +52,30 @@ export function syncDocumentSEO(pathname: string): void {
   document.title = seo.title;
 
   const setMeta = (selector: string, attrName: string, content: string) => {
-    const el = document.querySelector(selector);
-    if (el) {
-      el.setAttribute(attrName, content);
+    let el = document.querySelector(selector);
+    if (!el) {
+      el = document.createElement('meta');
+      const nameMatch = selector.match(/\[(name|property)="([^"]+)"\]/);
+      if (nameMatch) el.setAttribute(nameMatch[1], nameMatch[2]);
+      document.head.appendChild(el);
     }
+    el.setAttribute(attrName, content);
   };
 
   setMeta('meta[name="description"]', 'content', seo.description);
   setMeta('meta[name="robots"]', 'content', seo.robots);
+  setMeta('meta[property="og:type"]', 'content', seo.ogType);
   setMeta('meta[property="og:title"]', 'content', seo.title);
   setMeta('meta[property="og:description"]', 'content', seo.description);
   setMeta('meta[property="og:url"]', 'content', seo.canonicalUrl);
   setMeta('meta[name="twitter:title"]', 'content', seo.title);
   setMeta('meta[name="twitter:description"]', 'content', seo.description);
 
-  const canonical = document.querySelector('link[rel="canonical"]');
-  if (canonical) {
-    canonical.setAttribute('href', seo.canonicalUrl);
+  let canonical = document.querySelector('link[rel="canonical"]');
+  if (!canonical) {
+    canonical = document.createElement('link');
+    canonical.setAttribute('rel', 'canonical');
+    document.head.appendChild(canonical);
   }
+  canonical.setAttribute('href', seo.canonicalUrl);
 }

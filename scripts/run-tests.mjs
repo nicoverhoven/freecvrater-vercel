@@ -33,8 +33,19 @@ function resolvePackageBin(pkgName, binName) {
 
 function ensureBuiltDistForTests() {
   const distIndex = path.join(rootDir, 'dist', 'index.html');
+  const prerenderedRoute = path.join(rootDir, 'dist', 'cv-checker', 'index.html');
   const publicManifest = path.join(rootDir, 'public', '.vercel-static-manifest.json');
-  if (fs.existsSync(distIndex) && fs.existsSync(publicManifest)) {
+  if (fs.existsSync(distIndex) && fs.existsSync(prerenderedRoute) && fs.existsSync(publicManifest)) {
+    // dist/ may have been rebuilt with new hashed assets since staging;
+    // re-sync public/ so tests never assert against stale chunks.
+    const stageScript = path.join(rootDir, 'scripts', 'prepare-vercel-public.mjs');
+    const syncRes = spawnSync(process.execPath, [stageScript], {
+      cwd: rootDir,
+      stdio: 'inherit',
+    });
+    if (syncRes.status !== 0) {
+      process.exit(syncRes.status ?? 1);
+    }
     return;
   }
 
@@ -45,8 +56,10 @@ function ensureBuiltDistForTests() {
     stdio: 'inherit',
   });
 
-  const viteBin = resolvePackageBin('vite', 'vite');
-  const viteRes = spawnSync(process.execPath, [viteBin, 'build'], {
+  // Full build (client + SSR + prerender + API bundle) so tests never
+  // overwrite prerendered HTML with the empty client shell.
+  const npmCmd = process.platform === 'win32' ? 'npm.cmd' : 'npm';
+  const viteRes = spawnSync(npmCmd, ['run', 'build'], {
     cwd: rootDir,
     stdio: 'inherit',
   });

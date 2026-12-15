@@ -6,8 +6,8 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     path: '/blog/how-to-make-a-cv-ats-friendly',
     category: 'ATS Optimization',
     publishedAt: '2026-09-12',
-    updatedAt: '2026-11-04',
-    readingTimeMinutes: 6,
+    updatedAt: '2026-12-15',
+    readingTimeMinutes: 7,
     seoTitle: 'How to Make a CV ATS-Friendly (2026 Guide) | FreeCVRater',
     metaDescription:
       'Learn how applicant tracking systems parse PDFs and DOCX files, which layout traps break parsing, and how to make your CV genuinely ATS-friendly.',
@@ -58,6 +58,12 @@ export const BLOG_ARTICLES: BlogArticle[] = [
           'Mirror the exact terminology used in the job posting where it truthfully reflects your work. If a listing asks for "CI/CD pipelines" and "GitHub Actions" and you built automated deployment workflows in GitHub, use both terms naturally inside your Experience and Skills sections.',
         ],
       },
+      {
+        heading: 'A final pre-submit checklist',
+        paragraphs: [
+          'Before submitting, confirm five things: contact details sit in the document body, headings use standard words, dates follow one Month Year format, the file contains selectable text, and the skills named in the posting appear truthfully in your experience. Then run the ATS resume checker to verify how the file reads as extracted text.',
+        ],
+      },
     ],
     relatedGuidePaths: ['/ats-resume-checker', '/cv-review/software-engineer', '/blog/common-cv-mistakes'],
   },
@@ -66,8 +72,8 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     path: '/blog/how-to-write-a-professional-summary',
     category: 'CV Writing',
     publishedAt: '2026-09-18',
-    updatedAt: '2026-11-02',
-    readingTimeMinutes: 5,
+    updatedAt: '2026-12-15',
+    readingTimeMinutes: 6,
     seoTitle: 'How to Write a Professional Summary on a CV | FreeCVRater',
     metaDescription:
       'Replace generic career objectives with a sharp 2–3 line professional summary. Includes formulas and real before-and-after examples.',
@@ -103,16 +109,22 @@ export const BLOG_ARTICLES: BlogArticle[] = [
           'If you are graduating or pivoting industries, name the target role cleanly and connect your strongest transferable credentials immediately so the reader never has to guess why you applied.',
         ],
       },
+      {
+        heading: 'Summary examples by career stage',
+        paragraphs: [
+          'A student summary names the degree, expected graduation and strongest project area. A career changer names the target role first, then the bridge: relevant training plus transferable track record. A senior specialist names domain, team or budget scale, and one signature outcome. In every case, two or three lines is enough — the experience section carries the proof.',
+        ],
+      },
     ],
-    relatedGuidePaths: ['/cv-review/career-change', '/cv-review/recent-graduate', '/free-cv-review'],
+    relatedGuidePaths: ['/cv-review/career-change', '/cv-review/recent-graduate', '/cv-checker'],
   },
   {
     slug: 'common-cv-mistakes',
     path: '/blog/common-cv-mistakes',
     category: 'Career Advice',
     publishedAt: '2026-09-25',
-    updatedAt: '2026-11-08',
-    readingTimeMinutes: 6,
+    updatedAt: '2026-12-15',
+    readingTimeMinutes: 9,
     seoTitle: '10 Common CV Mistakes Costing You Interviews | FreeCVRater',
     metaDescription:
       'Discover the most frequent CV mistakes—from passive job-description bullets to hidden formatting bugs—and how to fix each one quickly.',
@@ -148,6 +160,48 @@ export const BLOG_ARTICLES: BlogArticle[] = [
           after: 'Coordinated weekly sprint demos for 18 stakeholders across Engineering and Client Success, maintaining 98% on-time release cadence.',
         },
       },
+      {
+        heading: '4. Hiding contact details in headers, footers or images',
+        paragraphs: [
+          'Many parsers skip Word header and footer regions, and contact details baked into a graphic are invisible to text extraction. Put your name, email, phone, city and portfolio or LinkedIn URL as plain text at the top of the document body.',
+        ],
+      },
+      {
+        heading: '5. Multi-column layouts, tables and skill bars',
+        paragraphs: [
+          'Sidebars and tables are often read across the page, stitching dates onto the wrong jobs. Star ratings and progress bars for skills extract as symbols or nothing. A single column with standard headings and named skills survives every parser and still looks professional.',
+        ],
+      },
+      {
+        heading: '6. A generic summary that could belong to anyone',
+        paragraphs: [
+          '“Hardworking team player seeking a challenging role” differentiates nobody. Replace the objective with role identity, years or stage, and one concrete proof point, as covered in our professional summary guide.',
+        ],
+      },
+      {
+        heading: '7. Skills with no evidence behind them',
+        paragraphs: [
+          'A skills list full of tools that never appear in your experience reads as keyword stuffing to recruiters and invites interview questions you cannot answer. Keep skills you can defend, and show each important one inside a bullet.',
+        ],
+      },
+      {
+        heading: '8. Sending the same CV to every posting',
+        paragraphs: [
+          'One unadapted CV cannot match different keyword sets and priorities. You do not need a rewrite per application: reorder skills, adjust the summary line, and promote the most relevant bullets for each role family.',
+        ],
+      },
+      {
+        heading: '9. Unexplained gaps and unclear timelines',
+        paragraphs: [
+          'Gaps themselves are rarely fatal; confusion is. Keep Month Year dates on every role, label contract or freelance periods honestly, and use one short line for career breaks, study or caregiving rather than leaving silent holes.',
+        ],
+      },
+      {
+        heading: '10. Typos in the details recruiters check first',
+        paragraphs: [
+          'A misspelled employer, wrong graduation year or broken portfolio link undermines trust faster than any formatting choice. Proofread names, dates, email and URLs character by character, then run a final check before submitting.',
+        ],
+      },
     ],
     relatedGuidePaths: ['/cv-checker', '/blog/how-to-improve-your-cv', '/blog/how-to-write-work-experience-on-a-cv'],
   },
@@ -156,8 +210,8 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     path: '/blog/how-to-improve-your-cv',
     category: 'CV Writing',
     publishedAt: '2026-10-03',
-    updatedAt: '2026-11-10',
-    readingTimeMinutes: 7,
+    updatedAt: '2026-12-15',
+    readingTimeMinutes: 8,
     seoTitle: 'How to Improve Your CV Step by Step | FreeCVRater',
     metaDescription:
       'A practical, repeatable workflow to improve your CV score: audit structure, quantify work experience, align skills, and run final ATS checks.',
@@ -166,7 +220,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
       'Do not rewrite your CV blindly from scratch. Follow this prioritized four-step pass to raise readability, relevance, and interview conversion.',
     keyTakeaways: [
       'Fix structure and contact visibility before tweaking wording.',
-      'Upgrade your top 6–8 experience bullets first—that is where recruiters spend 80% of their time.',
+      'Upgrade your top 6–8 experience bullets first—recent, relevant roles get the closest reading.',
       'Tailor your Summary and top Skills block to each role category.',
     ],
     sections: [
@@ -193,16 +247,22 @@ export const BLOG_ARTICLES: BlogArticle[] = [
           'Remove tools you cannot discuss fluently in an interview and group remaining skills logically.',
         ],
       },
+      {
+        heading: 'Step 4: Run the final checks and re-score',
+        paragraphs: [
+          'Finish with the mechanical pass: selectable text, standard headings, consistent dates and tenses, working links, and a file name that includes your name and target role. Then re-run the CV checker and compare category scores with your first report — improvement should show up in the categories you edited, not just in a higher headline number.',
+        ],
+      },
     ],
-    relatedGuidePaths: ['/free-cv-review', '/resume-checker', '/cv-review/experienced-professional'],
+    relatedGuidePaths: ['/cv-checker', '/resume-checker', '/cv-review/experienced-professional'],
   },
   {
     slug: 'cv-vs-resume',
     path: '/blog/cv-vs-resume',
     category: 'Job Search Basics',
     publishedAt: '2026-10-14',
-    updatedAt: '2026-11-12',
-    readingTimeMinutes: 5,
+    updatedAt: '2026-12-15',
+    readingTimeMinutes: 6,
     seoTitle: 'CV vs Resume: Real Differences & Which to Send | FreeCVRater',
     metaDescription:
       'Understand the regional and industry differences between a CV and a resume across the US, UK, Europe, and academia so you send the right file.',
@@ -233,17 +293,23 @@ export const BLOG_ARTICLES: BlogArticle[] = [
           'Always match local norms for photos, page length, and personal data. US/UK/Canadian employers strongly prefer no headshot to prevent unconscious bias, whereas some DACH or Asian markets still accept clean professional photos.',
         ],
       },
+      {
+        heading: 'Which one should you upload here?',
+        paragraphs: [
+          'FreeCVRater analyses both. Use the CV checker for UK, Irish and European application documents, and the resume checker for North American industry resumes. Academic CVs with publications and grants follow different rules: the rubric still flags clarity and formatting, but length expectations do not apply.',
+        ],
+      },
     ],
-    relatedGuidePaths: ['/cv-checker', '/resume-checker', '/online-resume-review'],
+    relatedGuidePaths: ['/cv-checker', '/resume-checker', '/resume-checker'],
   },
   {
     slug: 'how-to-write-work-experience-on-a-cv',
     path: '/blog/how-to-write-work-experience-on-a-cv',
     category: 'CV Writing',
     publishedAt: '2026-10-22',
-    updatedAt: '2026-11-14',
-    readingTimeMinutes: 6,
-    seoTitle: 'How to Write Work Experience on a CV (With Examples) | FreeCVRater',
+    updatedAt: '2026-12-15',
+    readingTimeMinutes: 7,
+    seoTitle: 'How to Write Work Experience on a CV | FreeCVRater',
     metaDescription:
       'Turn boring job duties into high-impact work experience bullets without exaggerating or inventing fake numbers. Practical templates inside.',
     title: 'How to Write Work Experience on a CV That Proves Real Impact',
@@ -276,6 +342,12 @@ export const BLOG_ARTICLES: BlogArticle[] = [
         heading: 'Formatting dates, titles, and promotions cleanly',
         paragraphs: [
           'If you were promoted inside the same company, nest both job titles under the shared employer header with clear date ranges for each title—recruiters view internal progression as a major trust signal.',
+        ],
+      },
+      {
+        heading: 'How many bullets per role, and in what order?',
+        paragraphs: [
+          'Three to six bullets per role is the practical range: more for your current or most relevant position, fewer for older roles. Order bullets by relevance to the target job, not chronology within the role, because the first two bullets are what a fast scan actually reads.',
         ],
       },
     ],

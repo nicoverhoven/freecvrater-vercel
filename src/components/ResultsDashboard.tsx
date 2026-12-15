@@ -12,7 +12,6 @@ import {
 } from 'lucide-react';
 import { formatFileSize } from '../shared/scoring';
 import type { CVAnalysisResult } from '../shared/types';
-import { downloadAnalysisPdfReport } from '../utils/pdfReport';
 
 interface ResultsDashboardProps {
   analysis: CVAnalysisResult;

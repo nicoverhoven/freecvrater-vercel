@@ -16,8 +16,9 @@ export function Footer() {
             </AppLink>
             <p className="mt-3 text-sm text-zinc-400 leading-relaxed max-w-xs">
               Instant, rubric-backed CV evaluations built for students, graduates,
-              and working professionals. Temporary in-memory processing with zero
-              account barriers.
+              and working professionals. No account or payment required. Files are processed in memory
+              and sent to Google Gemini for analysis — never stored in our
+              database.
             </p>
           </div>
 
@@ -40,16 +41,6 @@ export function Footer() {
               <li>
                 <AppLink to="/ats-resume-checker" className="hover:text-white transition-colors">
                   ATS Resume Checker
-                </AppLink>
-              </li>
-              <li>
-                <AppLink to="/free-cv-review" className="hover:text-white transition-colors">
-                  Free CV Review
-                </AppLink>
-              </li>
-              <li>
-                <AppLink to="/online-resume-review" className="hover:text-white transition-colors">
-                  Online Resume Review
                 </AppLink>
               </li>
             </ul>
@@ -133,7 +124,7 @@ export function Footer() {
               Sitemap
             </a>
             <AppLink to="/privacy-policy" className="hover:text-zinc-300 transition-colors">
-              Zero-Storage Privacy
+              Privacy & AI Disclosure
             </AppLink>
           </div>
         </div>

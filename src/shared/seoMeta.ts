@@ -10,6 +10,7 @@ export interface RouteSEOInfo {
   canonicalUrl: string;
   robots: string;
   ogType: 'website' | 'article';
+  imageUrl: string;
   jsonLd: Array<Record<string, unknown>>;
   ssrHeading: string;
   ssrSummary: string;
@@ -26,7 +27,7 @@ export const HOMEPAGE_FAQS = [
   {
     question: 'What happens to my uploaded CV file?',
     answer:
-      'Uploaded files are processed temporarily in memory strictly to extract text and run your evaluation. FreeCVRater does not store your CV in a database or expose uploaded documents publicly.',
+      'Your file is processed in server memory and is not stored in our database. The extracted text or image is sent over HTTPS to Google Gemini to produce the analysis, then discarded from our server. Do not include government IDs, bank details or confidential third-party material in an uploaded CV.',
   },
   {
     question: 'How is the CV score out of 100 calculated?',
@@ -79,16 +80,18 @@ export function getRouteSEO(rawPathname: string, origin: string): RouteSEOInfo {
     url: cleanOrigin,
     description:
       'AI-powered CV and resume evaluation platform helping job seekers check ATS readability, grammar, and impact.',
+    logo: `${cleanOrigin}/freecvrater-icon.png`,
   };
 
   if (path === '/') {
     return {
       status: 200,
       path,
-      title: 'FreeCVRater – Free AI CV & Resume Analyzer | Instant Score & ATS Check',
+      title: 'Free AI CV Checker & Resume Analyzer | FreeCVRater',
       description:
-        'Upload your CV in PDF, DOCX, or image format (JPG, PNG, WebP) for an instant AI review. Get a transparent score out of 100, ATS compatibility checks, grammar fixes, and actionable improvements.',
+        'Upload a PDF, DOCX or CV image for a free AI review: a transparent score out of 100, ATS checks, grammar fixes and prioritised edits. No sign-up.',
       canonicalUrl,
+      imageUrl: `${cleanOrigin}/freecvrater-icon.png`,
       robots: 'index, follow',
       ogType: 'website',
       ssrHeading: 'Is your CV good enough? Find out what needs fixing.',
@@ -141,6 +144,7 @@ export function getRouteSEO(rawPathname: string, origin: string): RouteSEOInfo {
       title: 'CV Analysis Results | FreeCVRater',
       description: 'Private CV analysis report generated for your uploaded document.',
       canonicalUrl: `${cleanOrigin}/`,
+      imageUrl: `${cleanOrigin}/freecvrater-icon.png`,
       robots: 'noindex, nofollow',
       ogType: 'website',
       ssrHeading: 'CV Analysis Results',
@@ -154,10 +158,11 @@ export function getRouteSEO(rawPathname: string, origin: string): RouteSEOInfo {
     return {
       status: 200,
       path,
-      title: 'CV & Resume Advice Blog – ATS, Writing & Career Guides | FreeCVRater',
+      title: 'CV & Resume Advice Blog | FreeCVRater',
       description:
-        'Practical, research-backed guides on ATS formatting, writing strong work experience bullets, professional summaries, and avoiding common CV mistakes.',
+        'Practical guides on ATS formatting, strong work-experience bullets, professional summaries and common CV mistakes — with examples you can apply today.',
       canonicalUrl,
+      imageUrl: `${cleanOrigin}/freecvrater-icon.png`,
       robots: 'index, follow',
       ogType: 'website',
       ssrHeading: 'FreeCVRater Career & CV Guides',
@@ -185,6 +190,7 @@ export function getRouteSEO(rawPathname: string, origin: string): RouteSEOInfo {
       description:
         'Learn how FreeCVRater evaluates CVs using a 7-pillar 100-point rubric, handles temporary file parsing securely, and protects applicant privacy.',
       canonicalUrl,
+      imageUrl: `${cleanOrigin}/freecvrater-icon.png`,
       robots: 'index, follow',
       ogType: 'website',
       ssrHeading: 'About FreeCVRater',
@@ -202,6 +208,7 @@ export function getRouteSEO(rawPathname: string, origin: string): RouteSEOInfo {
       description:
         'Have feedback about FreeCVRater, need help with a document upload, or want to suggest an industry guide? Reach our team directly.',
       canonicalUrl,
+      imageUrl: `${cleanOrigin}/freecvrater-icon.png`,
       robots: 'index, follow',
       ogType: 'website',
       ssrHeading: 'Contact FreeCVRater',
@@ -214,10 +221,11 @@ export function getRouteSEO(rawPathname: string, origin: string): RouteSEOInfo {
     return {
       status: 200,
       path,
-      title: 'Privacy Policy – Zero-Storage CV Processing | FreeCVRater',
+      title: 'Privacy Policy & AI Disclosure | FreeCVRater',
       description:
-        'Read how FreeCVRater processes uploaded PDF and DOCX CVs temporarily in memory, never sells personal data, and deletes documents immediately after analysis.',
+        'How FreeCVRater handles uploaded CVs: in-memory processing, no database storage, disclosure of Google Gemini AI processing, analytics and contact data.',
       canonicalUrl,
+      imageUrl: `${cleanOrigin}/freecvrater-icon.png`,
       robots: 'index, follow',
       ogType: 'website',
       ssrHeading: 'Privacy Policy',
@@ -234,6 +242,7 @@ export function getRouteSEO(rawPathname: string, origin: string): RouteSEOInfo {
       description:
         'Terms of use for FreeCVRater, including transparent disclaimers on AI-generated CV feedback and acceptable usage limits.',
       canonicalUrl,
+      imageUrl: `${cleanOrigin}/freecvrater-icon.png`,
       robots: 'index, follow',
       ogType: 'website',
       ssrHeading: 'Terms of Service',
@@ -251,6 +260,7 @@ export function getRouteSEO(rawPathname: string, origin: string): RouteSEOInfo {
       title: matchedPseo.seoTitle,
       description: matchedPseo.metaDescription,
       canonicalUrl,
+      imageUrl: `${cleanOrigin}/freecvrater-icon.png`,
       robots: 'index, follow',
       ogType: 'website',
       ssrHeading: matchedPseo.h1,
@@ -309,6 +319,7 @@ export function getRouteSEO(rawPathname: string, origin: string): RouteSEOInfo {
       title: matchedArticle.seoTitle,
       description: matchedArticle.metaDescription,
       canonicalUrl,
+      imageUrl: `${cleanOrigin}/freecvrater-icon.png`,
       robots: 'index, follow',
       ogType: 'article',
       ssrHeading: matchedArticle.title,
@@ -326,11 +337,17 @@ export function getRouteSEO(rawPathname: string, origin: string): RouteSEOInfo {
           author: {
             '@type': 'Organization',
             name: 'FreeCVRater Editorial Team',
+            url: `${cleanOrigin}/about`,
           },
           publisher: {
             '@type': 'Organization',
             name: 'FreeCVRater',
+            logo: {
+              '@type': 'ImageObject',
+              url: `${cleanOrigin}/freecvrater-icon.png`,
+            },
           },
+          image: `${cleanOrigin}/freecvrater-icon.png`,
           mainEntityOfPage: canonicalUrl,
         },
         {
@@ -352,6 +369,7 @@ export function getRouteSEO(rawPathname: string, origin: string): RouteSEOInfo {
     title: 'Page Not Found (404) | FreeCVRater',
     description: 'The requested page could not be found on FreeCVRater.',
     canonicalUrl: `${cleanOrigin}/`,
+    imageUrl: `${cleanOrigin}/freecvrater-icon.png`,
     robots: 'noindex, nofollow',
     ogType: 'website',
     ssrHeading: 'Page Not Found',

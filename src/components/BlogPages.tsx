@@ -1,8 +1,27 @@
 import { useState } from 'react';
 import { ArrowRight, CheckCircle2, ChevronRight } from 'lucide-react';
 import { BLOG_ARTICLES } from '../shared/blogData';
+import { PSEO_PAGES } from '../shared/pseoData';
 import type { BlogArticle } from '../shared/types';
 import { AppLink } from './AppLink';
+
+
+function formatDate(iso: string): string {
+  return new Date(`${iso}T00:00:00Z`).toLocaleDateString('en-GB', {
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric',
+    timeZone: 'UTC',
+  });
+}
+
+function relatedLabel(path: string): string {
+  const article = BLOG_ARTICLES.find((a) => a.path === path);
+  if (article) return article.title;
+  const page = PSEO_PAGES.find((pg) => pg.path === path);
+  if (page) return page.h1;
+  return path;
+}
 
 export function BlogListPage() {
   const categories = [
@@ -66,7 +85,7 @@ export function BlogListPage() {
                 <span aria-hidden="true">·</span>
                 <span>{article.readingTimeMinutes} min read</span>
                 <span aria-hidden="true">·</span>
-                <span>Updated {article.updatedAt}</span>
+                <span>Updated <time dateTime={article.updatedAt}>{formatDate(article.updatedAt)}</time></span>
               </div>
 
               <h2 className="mt-3 font-display text-xl font-bold text-white leading-snug">
@@ -122,9 +141,11 @@ export function BlogArticlePage({ article }: BlogArticlePageProps) {
         <div className="flex flex-wrap items-center gap-2 text-xs text-zinc-400">
           <span className="text-[#3B82F6] font-semibold">{article.category}</span>
           <span aria-hidden="true">·</span>
-          <span>Published {article.publishedAt}</span>
+          <span>By FreeCVRater Editorial Team</span>
           <span aria-hidden="true">·</span>
-          <span>Updated {article.updatedAt}</span>
+          <span>Published <time dateTime={article.publishedAt}>{formatDate(article.publishedAt)}</time></span>
+          <span aria-hidden="true">·</span>
+          <span>Updated <time dateTime={article.updatedAt}>{formatDate(article.updatedAt)}</time></span>
           <span aria-hidden="true">·</span>
           <span>{article.readingTimeMinutes} min read</span>
         </div>
@@ -224,9 +245,9 @@ export function BlogArticlePage({ article }: BlogArticlePageProps) {
       {/* Related Guides */}
       {article.relatedGuidePaths.length > 0 && (
         <div className="mt-10 pt-8 border-t border-white/10">
-          <h3 className="text-xs font-semibold uppercase tracking-wider text-zinc-400 mb-3">
+          <h2 className="text-xs font-semibold uppercase tracking-wider text-zinc-400 mb-3">
             Continue Reading
-          </h3>
+          </h2>
           <div className="flex flex-wrap gap-3">
             {article.relatedGuidePaths.map((p) => (
               <AppLink
@@ -234,7 +255,7 @@ export function BlogArticlePage({ article }: BlogArticlePageProps) {
                 to={p}
                 className="rounded-lg border border-white/10 bg-[#0A0D14] hover:border-[#1677FF]/50 px-3.5 py-2 text-xs font-medium text-zinc-200 hover:text-white transition-colors"
               >
-                {p.replace(/^\//, '').replace(/\//g, ' → ')}
+                {relatedLabel(p)}
               </AppLink>
             ))}
           </div>
