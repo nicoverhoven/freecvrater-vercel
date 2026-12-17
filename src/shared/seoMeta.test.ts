@@ -64,7 +64,11 @@ test('every pSEO page has one intent enhancement and blog promises match content
   }
   const mistakes = BLOG_ARTICLES.find((a) => a.slug === 'common-cv-mistakes');
   assert.ok(mistakes);
-  assert.equal(mistakes.sections.length, 10, '“10 mistakes” article must contain 10 mistakes');
+  assert.equal(
+    mistakes.sections.filter((section) => /^\d+\./.test(section.heading)).length,
+    10,
+    '“10 mistakes” article must contain 10 numbered mistakes'
+  );
   const paths = new Set(getAllPublicPaths());
   assert.equal(paths.has('/free-cv-review'), false);
   assert.equal(paths.has('/online-resume-review'), false);

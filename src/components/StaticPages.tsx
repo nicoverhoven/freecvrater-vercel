@@ -80,6 +80,24 @@ export function AboutPage() {
           </p>
         </div>
         <div className="rounded-2xl border border-white/10 bg-[#0A0D14] p-6">
+          <h2 className="font-display text-lg font-bold text-white">How we build and test the guidance</h2>
+          <p className="mt-2 text-sm text-zinc-400 leading-relaxed">
+            Our method starts with the document a recruiter or parser actually
+            receives. We check whether contact details, headings, dates, and
+            experience survive text extraction; whether skills are supported
+            by evidence; and whether the strongest relevant proof appears
+            early. Examples on this site are illustrative and fictional
+            unless clearly stated otherwise, and we do not present them as
+            customer results.
+          </p>
+          <p className="mt-2 text-sm text-zinc-400 leading-relaxed">
+            Guides are revised when product behaviour, file-format handling,
+            or hiring conventions change. Readers can report an error or
+            outdated recommendation through the contact page, and material
+            corrections are reflected in the article update date.
+          </p>
+        </div>
+        <div className="rounded-2xl border border-white/10 bg-[#0A0D14] p-6">
           <h2 className="font-display text-lg font-bold text-white">Limits we state plainly</h2>
           <p className="mt-2 text-sm text-zinc-400 leading-relaxed">
             FreeCVRater is an automated first review, not a recruiter and not
@@ -325,7 +343,7 @@ export function TermsOfServicePage() {
       <h1 className="font-display text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
         Terms of Service
       </h1>
-      <p className="text-xs text-zinc-400">Last updated: 15 December 2026</p>
+      <p className="text-xs text-zinc-400">Last updated: 17 December 2026</p>
 
       <div className="space-y-5 text-sm sm:text-base text-zinc-300 leading-relaxed">
         <h2 className="font-display text-xl font-bold text-white pt-2">
@@ -345,6 +363,28 @@ export function TermsOfServicePage() {
         </h2>
         <p>
           Always review every suggested edit before submitting your CV to an employer to confirm all dates, qualifications, and claims remain 100% truthful.
+        </p>
+        <h2 className="font-display text-xl font-bold text-white pt-2">
+          4. Advertising and third-party services
+        </h2>
+        <p>
+          FreeCVRater may display third-party advertising, including Google
+          AdSense, to support the free service. Advertisements do not
+          influence CV scores, category weighting, or editorial guidance.
+          Do not click advertisements to generate revenue, use automated
+          traffic, or interfere with advertising or analytics systems.
+          Third-party services linked from this site operate under their own
+          terms and privacy policies.
+        </p>
+        <h2 className="font-display text-xl font-bold text-white pt-2">
+          5. Availability and changes
+        </h2>
+        <p>
+          We may update, limit, or temporarily suspend features for
+          maintenance, security, abuse prevention, or service-provider
+          changes. We aim to keep the core analysis free, but we do not
+          guarantee uninterrupted availability or that every document format
+          will be processed successfully.
         </p>
       </div>
     </article>

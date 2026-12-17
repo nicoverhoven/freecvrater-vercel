@@ -135,6 +135,12 @@ export const PSEO_ENHANCEMENTS: Record<string, PSEOPageEnhancement> = {
           'Recruiters filter by exact stack terms, so spell out languages, frameworks, cloud platforms and practices you genuinely used — grouped as Languages, Frameworks, Cloud/Infrastructure and Databases rather than one long comma list. Include both the acronym and expansion where searches vary, such as CI/CD (continuous integration and delivery) or AWS (Amazon Web Services), inside bullets that prove the experience.',
         ],
       },
+      {
+        heading: 'Evidence that survives a technical interview',
+        paragraphs: [
+          'For every major project, be ready to explain the problem, your specific contribution, the trade-off you chose, and how success was measured. A bullet that names a framework but cannot be discussed in depth creates risk. Include scale only when you know it: users, requests, data volume, latency, reliability, or delivery time.',
+        ],
+      },
     ],
     extraFaqs: [
       {
@@ -158,6 +164,12 @@ export const PSEO_ENHANCEMENTS: Record<string, PSEOPageEnhancement> = {
         heading: 'Naming tools and frameworks so searches find you',
         paragraphs: [
           'Name the actual platforms you operated — for example Splunk, Microsoft Sentinel, CrowdStrike or Tenable — next to the outcome they supported, and list frameworks such as NIST CSF, ISO 27001, SOC 2 or MITRE ATT&CK only where you worked under them. Generic claims like “security monitoring” match neither recruiter searches nor technical interviews.',
+        ],
+      },
+      {
+        heading: 'Show judgement, not only tool operation',
+        paragraphs: [
+          'Security employers look for risk judgement: how you prioritised findings, communicated impact, worked with engineering, and verified remediation. Describe the decision process and outcome without exposing sensitive details. Certifications support the story, but operational evidence shows whether you can be trusted during an incident.',
         ],
       },
     ],
@@ -185,6 +197,12 @@ export const PSEO_ENHANCEMENTS: Record<string, PSEOPageEnhancement> = {
           'Match your vocabulary to the job family: dashboarding and KPI reporting for BI roles, experimentation and cohort work for product analytics, modelling and pipelines where you truly built them. Listing machine-learning terms for a reporting role creates interview questions you cannot support and dilutes the keywords that matter.',
         ],
       },
+      {
+        heading: 'Make analysis reproducible and decision-ready',
+        paragraphs: [
+          'Strong analyst CVs mention data quality checks, definitions, validation, and how stakeholders used the result. Explain whether you owned the question, the dataset, the model, the dashboard, or only one part. That precision prevents a reporting role from being oversold as data science and helps interviewers probe the right level.',
+        ],
+      },
     ],
     extraFaqs: [
       {
@@ -208,6 +226,12 @@ export const PSEO_ENHANCEMENTS: Record<string, PSEOPageEnhancement> = {
         heading: 'Metrics that make marketing bullets believable',
         paragraphs: [
           'Pair every growth claim with a baseline, timeframe and channel: organic sessions before and after, cost per acquisition change, email revenue share, or pipeline influenced. Name the stack you ran — GA4, Google Ads, Meta Ads, HubSpot, Salesforce, Semrush — inside the bullets where you used it.',
+        ],
+      },
+      {
+        heading: 'Connect activity to commercial context',
+        paragraphs: [
+          'Campaign volume alone is weak evidence. Add audience, budget responsibility, baseline, timeframe, and the business result where available. If revenue attribution was shared, say what part you owned and which metric moved. Honest attribution is more credible than claiming every sale produced by a team.',
         ],
       },
     ],
@@ -235,6 +259,12 @@ export const PSEO_ENHANCEMENTS: Record<string, PSEOPageEnhancement> = {
           'Write credential progress precisely — “CPA candidate, 3 of 4 exams passed” or “ACCA qualified” — and name the ERP and standards you worked under, such as NetSuite, SAP, Oracle, US GAAP, IFRS or SOX controls. Vague phrases like “accounting software” match no recruiter search.',
         ],
       },
+      {
+        heading: 'Precision is part of the product',
+        paragraphs: [
+          'Accounting CVs should be internally consistent: credential status, employment dates, systems, entity size, and reporting standards must agree everywhere. Describe close responsibilities, reconciliation scope, controls, and audit support in concrete terms. A single careless inconsistency can outweigh a long list of software names.',
+        ],
+      },
     ],
     extraFaqs: [
       {
@@ -258,6 +288,12 @@ export const PSEO_ENHANCEMENTS: Record<string, PSEOPageEnhancement> = {
         heading: 'Export settings that keep a design CV readable',
         paragraphs: [
           'Export from Figma, Illustrator or InDesign with live, selectable text — never outlined fonts — in a single-column layout. Test by copying all text from the PDF into a plain editor; if it pastes scrambled or empty, simplify before applying. Your portfolio URL belongs beside your contact details, where recruiters actually look for it.',
+        ],
+      },
+      {
+        heading: 'Let the portfolio prove taste and the CV prove reliability',
+        paragraphs: [
+          'Use the CV for role, sector, deliverables, collaborators, deadlines, and commercial context; use the portfolio for visual quality and process. Link directly to relevant case studies rather than only a homepage. Keep the CV itself readable by software even when the portfolio is expressive.',
         ],
       },
     ],
@@ -285,6 +321,12 @@ export const PSEO_ENHANCEMENTS: Record<string, PSEOPageEnhancement> = {
           'Methodology terms such as Agile, Scrum, Kanban, PRINCE2 or PMP only help when bullets show the governance you ran: sprint cadence, steering groups, RAID logs, change control. Name tools like Jira, Asana or MS Project where they supported real delivery, not as a decorative list.',
         ],
       },
+      {
+        heading: 'Show predictability and escalation judgement',
+        paragraphs: [
+          'Delivery evidence should include baseline, constraints, risks, decisions, and final variance where known. Explain how you handled slippage, scope change, and stakeholder conflict. A list of ceremonies is less persuasive than proof that you identified trouble early and protected the outcome.',
+        ],
+      },
     ],
     extraFaqs: [
       {
@@ -308,6 +350,12 @@ export const PSEO_ENHANCEMENTS: Record<string, PSEOPageEnhancement> = {
         heading: 'Turning support duties into searchable proof',
         paragraphs: [
           'Name channels (phone, email, live chat), daily volume, languages supported and the platform you worked in, such as Zendesk, Intercom, Freshdesk or Salesforce Service Cloud. Retention saves, peer training and knowledge-base articles show progression beyond answering contacts.',
+        ],
+      },
+      {
+        heading: 'Prove quality under volume',
+        paragraphs: [
+          'Customer service strength appears in the combination of speed, accuracy, empathy, and judgement. Pair contact volume with resolution, satisfaction, retention, or quality-assurance evidence. Mention languages, channels, vulnerable-customer handling, and knowledge-base contributions when they are genuinely part of your work.',
         ],
       },
     ],
@@ -335,6 +383,12 @@ export const PSEO_ENHANCEMENTS: Record<string, PSEOPageEnhancement> = {
           'Degree, university, expected graduation month and year, and eligibility for the internship window — followed by projects with your specific contribution and tools. Part-time retail, hospitality, tutoring and society roles count when bullets show reliability, volume or responsibility rather than job titles alone.',
         ],
       },
+      {
+        heading: 'Turn coursework into visible capability',
+        paragraphs: [
+          'Name the project question, tools, team role, and result instead of listing module titles alone. Society, volunteering, tutoring, and part-time work can demonstrate reliability and communication. Keep the document to one page and make graduation timing impossible to miss.',
+        ],
+      },
     ],
     extraFaqs: [
       {
@@ -358,6 +412,12 @@ export const PSEO_ENHANCEMENTS: Record<string, PSEOPageEnhancement> = {
         heading: 'Reordering sections after graduation',
         paragraphs: [
           'With two or more substantive internships, move Experience above Education. Keep only three to five upper-level modules directly relevant to the target role, and state a strong GPA or degree classification where it helps; otherwise lead with projects and internship outcomes.',
+        ],
+      },
+      {
+        heading: 'Bridge education and employment clearly',
+        paragraphs: [
+          'Recent graduates should translate internships, capstones, research, and part-time work into deliverables. State the target function early, keep relevant modules selective, and remove school detail that no longer helps. The goal is not to look experienced; it is to look ready and specific.',
         ],
       },
     ],
@@ -385,6 +445,12 @@ export const PSEO_ENHANCEMENTS: Record<string, PSEOPageEnhancement> = {
           '“Team player, hard worker, fast learner” carries no weight unproven. Replace each claim with an action: trained seasonal staff, reconciled a till accurately, handled a queue at peak volume. That evidence also supplies the keywords recruiters search for.',
         ],
       },
+      {
+        heading: 'Reliability is a competitive advantage',
+        paragraphs: [
+          'Entry-level employers screen for availability, accuracy, communication, and willingness to learn. Evidence such as cash handling, shift responsibility, training others, meeting deadlines, or resolving customer issues can matter more than generic soft-skill claims. Mirror posting language only where the experience is real.',
+        ],
+      },
     ],
     extraFaqs: [
       {
@@ -410,6 +476,12 @@ export const PSEO_ENHANCEMENTS: Record<string, PSEOPageEnhancement> = {
           'Give full bullets to recent roles and compress positions older than ten to twelve years into one or two lines each under an earlier-career heading. Drop coursework and early internships; lead with a three-line executive summary stating domain, scale and signature outcomes.',
         ],
       },
+      {
+        heading: 'Lead with leverage, not chronology',
+        paragraphs: [
+          'Senior CVs should show the size of the problems you owned, the people and budgets involved, and the outcomes that changed because of your decisions. Compress early roles, remove obsolete tools, and make the last decade easy to scan. Authority comes from selective evidence, not length.',
+        ],
+      },
     ],
     extraFaqs: [
       {
@@ -433,6 +505,12 @@ export const PSEO_ENHANCEMENTS: Record<string, PSEOPageEnhancement> = {
         heading: 'Hybrid format: chronology plus a relevant-proof block',
         paragraphs: [
           'Avoid date-less functional CVs, which recruiters and parsers distrust. Keep reverse-chronological history, but place a Relevant Projects & Certifications section directly under your summary so the new field’s evidence is seen first, and trim unrelated roles to transferable achievements.',
+        ],
+      },
+      {
+        heading: 'Build a bridge the reader can follow',
+        paragraphs: [
+          'A career-change CV must answer why the move makes sense. Put retraining, projects, volunteering, or freelance proof near the top, then translate previous achievements into the language of the target field. Keep dates honest and avoid retitling old jobs to sound closer than they were.',
         ],
       },
     ],
