@@ -6,8 +6,8 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     path: '/blog/how-to-make-a-cv-ats-friendly',
     category: 'ATS Optimization',
     publishedAt: '2026-09-12',
-    updatedAt: '2026-12-15',
-    readingTimeMinutes: 7,
+    updatedAt: '2026-12-17',
+    readingTimeMinutes: 10,
     seoTitle: 'How to Make a CV ATS-Friendly (2026 Guide) | FreeCVRater',
     metaDescription:
       'Learn how applicant tracking systems parse PDFs and DOCX files, which layout traps break parsing, and how to make your CV genuinely ATS-friendly.',
@@ -64,6 +64,33 @@ export const BLOG_ARTICLES: BlogArticle[] = [
           'Before submitting, confirm five things: contact details sit in the document body, headings use standard words, dates follow one Month Year format, the file contains selectable text, and the skills named in the posting appear truthfully in your experience. Then run the ATS resume checker to verify how the file reads as extracted text.',
         ],
       },
+
+      {
+        heading: 'File format: PDF or DOCX?',
+        paragraphs: [
+          'Both formats can parse well when the document is built cleanly. A text-based PDF preserves layout across devices, while DOCX is easy for some older systems to read. Follow the employer instruction first; if both are accepted, upload the version whose copied text reads in the correct order.',
+          'Name the file clearly, for example Firstname-Lastname-CV.pdf. Avoid version numbers, “final-final”, or a generic name such as document1.pdf, because recruiters may download and forward the file outside the portal.',
+        ],
+      },
+      {
+        heading: 'What to do when the portal imports your CV badly',
+        paragraphs: [
+          'Many application portals show the fields they extracted before you submit. Treat that screen as a free parser test. Correct missing employers, merged job titles, wrong dates, and empty skills fields manually rather than assuming a recruiter will open the original file.',
+          'If the same field breaks repeatedly, simplify the source document: remove tables, move contact details into the body, use one date format, and replace decorative symbols with plain words. Then upload again and compare the imported fields.',
+        ],
+      },
+      {
+        heading: 'Design choices that remain safe',
+        paragraphs: [
+          'ATS-friendly does not mean visually empty. Clear hierarchy, generous spacing, one restrained accent colour, bold job titles, and consistent section rules help human readers without changing text order. The danger is not design itself; it is design that rearranges or hides the underlying text.',
+        ],
+        bullets: [
+          'Use a common font and keep body text at a readable size.',
+          'Put dates on the same line as the role or directly beneath it.',
+          'Write skill names as words instead of logos or rating graphics.',
+          'Keep links visible as readable URLs or linked plain text.',
+        ],
+      },
     ],
     relatedGuidePaths: ['/ats-resume-checker', '/cv-review/software-engineer', '/blog/common-cv-mistakes'],
   },
@@ -72,8 +99,8 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     path: '/blog/how-to-write-a-professional-summary',
     category: 'CV Writing',
     publishedAt: '2026-09-18',
-    updatedAt: '2026-12-15',
-    readingTimeMinutes: 6,
+    updatedAt: '2026-12-17',
+    readingTimeMinutes: 12,
     seoTitle: 'How to Write a Professional Summary on a CV | FreeCVRater',
     metaDescription:
       'Replace generic career objectives with a sharp 2–3 line professional summary. Includes formulas and real before-and-after examples.',
@@ -115,6 +142,34 @@ export const BLOG_ARTICLES: BlogArticle[] = [
           'A student summary names the degree, expected graduation and strongest project area. A career changer names the target role first, then the bridge: relevant training plus transferable track record. A senior specialist names domain, team or budget scale, and one signature outcome. In every case, two or three lines is enough — the experience section carries the proof.',
         ],
       },
+
+      {
+        heading: 'A practical word-by-word structure',
+        paragraphs: [
+          'Start with the job title the employer is hiring for, not every title you have ever held. Add the context that makes you credible: years, sector, qualification, or project focus. Finish with evidence that separates you from another candidate with the same title.',
+          'Read the result and delete adjectives that cannot be proved. Words such as dynamic, passionate, and excellent take space without adding information. Replace them with a tool, audience, scale, result, or specialism.',
+        ],
+        bullets: [
+          'Identity: the role you want next.',
+          'Context: experience, sector, qualification, or career stage.',
+          'Evidence: one measurable result or distinctive strength.',
+          'Direction: the type of work you are applying for now.',
+        ],
+      },
+      {
+        heading: 'Three examples you can adapt honestly',
+        paragraphs: [
+          'Graduate: “Marketing graduate with internship experience in email campaigns and social content. Built a student society newsletter from 200 to 850 subscribers and analysed open rates in Mailchimp.”',
+          'Career changer: “Former retail manager moving into customer success after completing CRM training. Led a team of nine, resolved escalated complaints, and maintained repeat business across a high-volume store.”',
+          'Experienced specialist: “Payroll specialist with eight years in multi-site operations, processing monthly payroll for 600 employees. Known for reconciling discrepancies before submission and training managers on time-entry controls.”',
+        ],
+      },
+      {
+        heading: 'Tailor the summary without rewriting your history',
+        paragraphs: [
+          'Keep one master summary, then adjust the first line and evidence for each role family. A support role may need ticket volume and resolution quality; an operations role may need process control and stakeholder coordination. The facts stay the same, but the most relevant proof moves first.',
+        ],
+      },
     ],
     relatedGuidePaths: ['/cv-review/career-change', '/cv-review/recent-graduate', '/cv-checker'],
   },
@@ -123,8 +178,8 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     path: '/blog/common-cv-mistakes',
     category: 'Career Advice',
     publishedAt: '2026-09-25',
-    updatedAt: '2026-12-15',
-    readingTimeMinutes: 9,
+    updatedAt: '2026-12-17',
+    readingTimeMinutes: 12,
     seoTitle: '10 Common CV Mistakes Costing You Interviews | FreeCVRater',
     metaDescription:
       'Discover the most frequent CV mistakes—from passive job-description bullets to hidden formatting bugs—and how to fix each one quickly.',
@@ -202,6 +257,28 @@ export const BLOG_ARTICLES: BlogArticle[] = [
           'A misspelled employer, wrong graduation year or broken portfolio link undermines trust faster than any formatting choice. Proofread names, dates, email and URLs character by character, then run a final check before submitting.',
         ],
       },
+
+      {
+        heading: 'How to prioritise the fixes',
+        paragraphs: [
+          'Do not try to polish every sentence at once. First fix anything that prevents contact or parsing: missing email, broken file, hidden text, and unclear dates. Next improve the summary and the first bullets under your most recent role, because those areas carry the fastest scan.',
+          'Only after the evidence is clear should you refine spacing, colours, and minor wording. A beautiful CV with weak proof still reads as weak; a plain CV with relevant, credible results gives the recruiter something to act on.',
+        ],
+      },
+      {
+        heading: 'A ten-minute final review',
+        paragraphs: [
+          'Print or zoom out until the whole page is visible. Check whether the eye lands on your name, target role, recent employer, and strongest achievements. Then read only the first words of every bullet; they should show action and variety rather than repeating “responsible”, “helped”, or “worked”.',
+          'Finally, open every link, confirm the phone number, and search the document for placeholder text, old employer names, and inconsistent spellings. These small checks prevent avoidable rejection after the content is already strong.',
+        ],
+        bullets: [
+          'Contact details are visible and correct.',
+          'Dates use one format and tell a clear story.',
+          'Recent experience has the strongest, most relevant bullets.',
+          'Skills are supported by evidence elsewhere.',
+          'The file opens cleanly and contains selectable text.',
+        ],
+      },
     ],
     relatedGuidePaths: ['/cv-checker', '/blog/how-to-improve-your-cv', '/blog/how-to-write-work-experience-on-a-cv'],
   },
@@ -210,8 +287,8 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     path: '/blog/how-to-improve-your-cv',
     category: 'CV Writing',
     publishedAt: '2026-10-03',
-    updatedAt: '2026-12-15',
-    readingTimeMinutes: 8,
+    updatedAt: '2026-12-17',
+    readingTimeMinutes: 11,
     seoTitle: 'How to Improve Your CV Step by Step | FreeCVRater',
     metaDescription:
       'A practical, repeatable workflow to improve your CV score: audit structure, quantify work experience, align skills, and run final ATS checks.',
@@ -253,6 +330,28 @@ export const BLOG_ARTICLES: BlogArticle[] = [
           'Finish with the mechanical pass: selectable text, standard headings, consistent dates and tenses, working links, and a file name that includes your name and target role. Then re-run the CV checker and compare category scores with your first report — improvement should show up in the categories you edited, not just in a higher headline number.',
         ],
       },
+
+      {
+        heading: 'Decide what belongs on page one',
+        paragraphs: [
+          'Page one should answer four questions quickly: who you are, what role you want, where you have done relevant work, and what proof supports the application. Move older or less relevant detail later instead of shrinking the font to fit everything.',
+          'For early-career applicants, education and projects may deserve more space. For experienced applicants, recent roles and outcomes should dominate. The right order depends on the evidence a hiring manager needs first, not on a fixed template.',
+        ],
+      },
+      {
+        heading: 'Turn duties into evidence',
+        paragraphs: [
+          'For each bullet, ask what changed because you were there. Did work become faster, safer, cheaper, clearer, or more reliable? Did you serve more people, prevent errors, train colleagues, or introduce a better process? Those answers create credible impact without inventing revenue figures.',
+          'If a number is uncertain, use a truthful range or describe scale in another way: team size, frequency, number of accounts, systems used, or the size of the audience. Never borrow a metric from a template.',
+        ],
+      },
+      {
+        heading: 'Keep a master CV and tailored copies',
+        paragraphs: [
+          'Maintain one master document containing every role, project, qualification, and achievement. For each application, copy it and remove or reorder material for that job. This prevents accidental exaggeration and makes tailoring faster because the verified facts are already collected.',
+          'Save tailored files with the employer or role in the filename for your own records, but send a clean professional filename to the employer.',
+        ],
+      },
     ],
     relatedGuidePaths: ['/cv-checker', '/resume-checker', '/cv-review/experienced-professional'],
   },
@@ -261,8 +360,8 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     path: '/blog/cv-vs-resume',
     category: 'Job Search Basics',
     publishedAt: '2026-10-14',
-    updatedAt: '2026-12-15',
-    readingTimeMinutes: 6,
+    updatedAt: '2026-12-17',
+    readingTimeMinutes: 12,
     seoTitle: 'CV vs Resume: Real Differences & Which to Send | FreeCVRater',
     metaDescription:
       'Understand the regional and industry differences between a CV and a resume across the US, UK, Europe, and academia so you send the right file.',
@@ -299,6 +398,28 @@ export const BLOG_ARTICLES: BlogArticle[] = [
           'FreeCVRater analyses both. Use the CV checker for UK, Irish and European application documents, and the resume checker for North American industry resumes. Academic CVs with publications and grants follow different rules: the rubric still flags clarity and formatting, but length expectations do not apply.',
         ],
       },
+
+      {
+        heading: 'Length expectations by situation',
+        paragraphs: [
+          'Students and recent graduates usually need one page. Experienced industry applicants may use two pages when the second page contains relevant evidence, not filler. Senior leaders, consultants, and technical specialists sometimes need more, but every extra section should support the target role.',
+          'Academic CVs are different because completeness is part of the purpose. Publications, grants, teaching, supervision, and presentations may all belong there even when the document becomes long.',
+        ],
+      },
+      {
+        heading: 'Personal details and photos',
+        paragraphs: [
+          'In the United States, Canada, and the United Kingdom, employers generally do not expect a photo, date of birth, marital status, or full home address. City and country are usually enough when location matters.',
+          'Some countries and sectors still accept photos or additional personal details. Follow the job advertisement and local professional norms, but do not include sensitive identifiers that are not requested.',
+        ],
+      },
+      {
+        heading: 'How to choose when the advertisement is ambiguous',
+        paragraphs: [
+          'Look at the employer location, the language of the posting, and the application portal fields. If a US company asks for a CV for an industry job, it usually means a concise resume-style document unless the role is academic or research based.',
+          'When in doubt, send the concise tailored version and keep a longer record ready if the employer requests publications, project history, or a full chronology.',
+        ],
+      },
     ],
     relatedGuidePaths: ['/cv-checker', '/resume-checker', '/resume-checker'],
   },
@@ -307,8 +428,8 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     path: '/blog/how-to-write-work-experience-on-a-cv',
     category: 'CV Writing',
     publishedAt: '2026-10-22',
-    updatedAt: '2026-12-15',
-    readingTimeMinutes: 7,
+    updatedAt: '2026-12-17',
+    readingTimeMinutes: 10,
     seoTitle: 'How to Write Work Experience on a CV | FreeCVRater',
     metaDescription:
       'Turn boring job duties into high-impact work experience bullets without exaggerating or inventing fake numbers. Practical templates inside.',
@@ -348,6 +469,34 @@ export const BLOG_ARTICLES: BlogArticle[] = [
         heading: 'How many bullets per role, and in what order?',
         paragraphs: [
           'Three to six bullets per role is the practical range: more for your current or most relevant position, fewer for older roles. Order bullets by relevance to the target job, not chronology within the role, because the first two bullets are what a fast scan actually reads.',
+        ],
+      },
+
+      {
+        heading: 'Choose bullets like evidence, not a diary',
+        paragraphs: [
+          'A role description should not list every task you performed. Select the work that proves you can do the next job: outcomes, scale, complexity, tools, stakeholders, and improvements. Routine duties can be compressed into one line or removed when stronger evidence exists.',
+          'Older roles need fewer bullets. Keep enough context to explain your progression, but give the most space to recent and relevant experience.',
+        ],
+      },
+      {
+        heading: 'Strong verbs for different kinds of work',
+        paragraphs: [
+          'Use verbs that match the actual contribution. Built, launched, redesigned, automated, negotiated, audited, trained, resolved, analysed, and coordinated each imply a different kind of ownership. Avoid claiming you led work when you supported it; precise language builds trust.',
+        ],
+        bullets: [
+          'Creation: built, designed, developed, launched.',
+          'Improvement: reduced, simplified, automated, standardised.',
+          'People: trained, mentored, coordinated, presented.',
+          'Control: audited, reconciled, monitored, verified.',
+          'Service: resolved, advised, supported, retained.',
+        ],
+      },
+      {
+        heading: 'Explain promotions, contracts, and overlapping work',
+        paragraphs: [
+          'Group promotions under one employer and show each title with its own dates. Label contract, freelance, internship, and volunteer work honestly. If roles overlap, make the timeline clear so the reader does not assume an error.',
+          'For unpaid work that is relevant, include it under experience or projects with the same evidence standard as paid work. The value is in what you did and learned, not only in whether it was salaried.',
         ],
       },
     ],
