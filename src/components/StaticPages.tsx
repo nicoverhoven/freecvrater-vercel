@@ -70,6 +70,16 @@ export function AboutPage() {
           </p>
         </div>
         <div className="rounded-2xl border border-white/10 bg-[#0A0D14] p-6">
+          <h2 className="font-display text-lg font-bold text-white">Editorial standards</h2>
+          <p className="mt-2 text-sm text-zinc-400 leading-relaxed">
+            Our guides are written for job seekers, reviewed for accuracy and
+            clarity, and updated when hiring or ATS guidance changes. We do
+            not publish fabricated statistics, testimonials, employer claims,
+            or guaranteed interview outcomes. Advertising, if shown, is kept
+            separate from our scoring rubric and editorial recommendations.
+          </p>
+        </div>
+        <div className="rounded-2xl border border-white/10 bg-[#0A0D14] p-6">
           <h2 className="font-display text-lg font-bold text-white">Limits we state plainly</h2>
           <p className="mt-2 text-sm text-zinc-400 leading-relaxed">
             FreeCVRater is an automated first review, not a recruiter and not
@@ -243,7 +253,7 @@ export function PrivacyPolicyPage() {
       <h1 className="font-display text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
         Privacy Policy
       </h1>
-      <p className="text-xs text-zinc-400">Last updated: 15 December 2026</p>
+      <p className="text-xs text-zinc-400">Last updated: 17 December 2026</p>
 
       <div className="space-y-5 text-sm sm:text-base text-zinc-300 leading-relaxed">
         <p>
@@ -280,7 +290,22 @@ export function PrivacyPolicyPage() {
           contact messages.
         </p>
         <h2 className="font-display text-xl font-bold text-white pt-2">
-          5. Your choices
+          5. Cookies and advertising
+        </h2>
+        <p>
+          FreeCVRater may display advertising served by Google AdSense.
+          Google and its advertising partners may use cookies or similar
+          technologies to serve, limit, measure, and personalise ads based
+          on visits to this and other websites, subject to your consent and
+          regional requirements. Uploaded CV files and analysis results are
+          not provided to advertisers. You can learn how Google uses
+          information from sites that use its services and manage ad
+          personalisation through Google's privacy and ad settings. You can
+          also block or delete cookies in your browser settings, although
+          some site features may then work differently.
+        </p>
+        <h2 className="font-display text-xl font-bold text-white pt-2">
+          6. Your choices
         </h2>
         <p>
           Because uploaded CVs are not stored in our database, there is no
